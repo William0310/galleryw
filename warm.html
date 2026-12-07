@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wphotographs — A Notebook of Places</title>
+  <meta name="description" content="Wphotographs — William's notebook of landscapes, temples and cities from western China and Japan.">
+  <meta name="theme-color" content="#F3EEE4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="css/warm.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script type="module" src="js/warm/main.js"></script>
+</head>
+<body>
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="top__mark" href="warm.html">Wphotographs</a>
+    <nav class="top__nav" aria-label="Pages">
+      <a href="#ch-qinghai">Places</a>
+      <a href="#margins">Margins</a>
+      <a href="about.html">About</a>
+      <a href="news.html">Newsroom</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: prints laid loosely on a desk. -->
+    <section class="hero" aria-label="Wphotographs">
+      <div class="hero__desk" data-desk></div>
+      <div class="hero__copy">
+        <p class="kicker" data-rise>A notebook of places · China &amp; Japan</p>
+        <h1 class="hero__title" data-lines>Places that<br>asked me to<br><em>slow down.</em></h1>
+        <svg class="hero__stroke" viewBox="0 0 420 24" aria-hidden="true"><path d="M4 16 C 70 6, 150 22, 230 12 S 360 8, 416 14" /></svg>
+        <p class="hero__lede" data-rise>Landscapes, temples and cities, made on long walks, early mornings and late buses. Seven places so far, kept here the way you would keep prints on a desk.</p>
+      </div>
+      <p class="hero__cue" data-rise><span></span>Scroll, slowly</p>
+    </section>
+
+    <!-- Intro: a short essay that inks in as you read. -->
+    <section class="intro">
+      <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path d="M150 46 C 126 22, 70 20, 42 56 C 14 92, 30 152, 84 170 C 136 188, 182 150, 176 98 C 172 72, 160 58, 146 50" /></svg>
+      <p class="intro__text" data-ink>To capture the light that has journeyed through millennia, only to kiss the Earth for a fleeting moment.</p>
+      <p class="intro__sign">— William</p>
+    </section>
+
+    <!-- Chapters, one per album -->
+    <div class="chapters" data-chapters></div>
+
+    <!-- A pinned horizontal strip of more photographs -->
+    <section class="margins" id="margins" aria-labelledby="margins-h">
+      <div class="margins__pin">
+        <header class="margins__head">
+          <p class="kicker">In the margins</p>
+          <h2 class="margins__title" id="margins-h">Frames that didn’t make<br>the chapter, <em>but stayed.</em></h2>
+        </header>
+        <div class="margins__track" data-strip></div>
+        <div class="margins__bar"><span data-strip-bar></span></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="maker" aria-labelledby="maker-h">
+      <figure class="maker__img ph" data-ph="me"><img data-src="assets/photos/me-960.webp" alt="William at a desk, drawing" loading="lazy" decoding="async"></figure>
+      <div class="maker__text">
+        <p class="kicker">Behind the camera</p>
+        <h2 class="maker__title" id="maker-h">Photographs by <em>William.</em></h2>
+        <p data-about-lede></p>
+        <p class="maker__quote" data-about-quote></p>
+        <p class="maker__links"><a href="about.html">More about William →</a><a href="news.html">What’s new →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <p class="end__line" data-lines>Thank you for <em>looking.</em></p>
+    <div class="end__row">
+      <span>Wphotographs © 2026</span>
+      <nav aria-label="Pages"><a href="about.html">About</a><a href="news.html">Newsroom</a></nav>
+      <button type="button" class="end__top" data-top>Back to the start ↑</button>
+    </div>
+  </footer>
+</body>
+</html>
