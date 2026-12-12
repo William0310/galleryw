@@ -182,7 +182,8 @@ body.is-pinned .page-ambient { animation-play-state: paused; }
    drawn in difference mode, so the line reads on light and dark pages alike. */
 .site-head-blur { display: none; }
 .site-head::after {
-  content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 1px;
+  /* sits just under the bar's own text, leaving the hero its breathing room below */
+  content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: calc(clamp(1rem, 2.5vw, 1.8rem) - .45rem); height: 1px;
   background: rgba(255, 255, 255, .22); pointer-events: none; transition: opacity .25s ease;
 }
 body.is-pinned .site-head::after { opacity: 0; }
