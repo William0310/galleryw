@@ -60,11 +60,14 @@ em { font-style: italic; }
 }
 .preloader-inner { text-align: center; position: relative; z-index: 2; }
 .preloader-char {
-  font-family: var(--cjk-serif);
+  font-family: 'Noto Serif SC', var(--cjk-serif);
   font-size: clamp(5rem, 16vw, 10rem);
   line-height: 1; color: var(--ink); opacity: .9;
 }
+.skip-preloader .preloader { display: none; }
 .preloader-count {
+  /* lining figures, so the old-style "1" doesn't read as a small-cap I */
+  font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1;
   font-family: var(--serif); font-weight: 300;
   font-size: clamp(1.4rem, 3vw, 2rem);
   margin-top: 1.2rem; letter-spacing: .12em;
@@ -521,6 +524,7 @@ body.theme-dark .chapter-ruler a.is-active i { background: #41c9e2; }
   text-transform: uppercase; color: var(--muted);
 }
 .ph figcaption span { color: var(--accent); font-size: .6rem; letter-spacing: .2em; }
+.ph figcaption .fc-loc { color: inherit; font-size: inherit; letter-spacing: .12em; }
 .ph.full { padding: 0 var(--pad); margin: clamp(4rem, 11vh, 8rem) 0; }
 .ph.full .ph-frame { height: min(86vh, 60vw); }
 .ph.full.strip .ph-frame { height: min(52vh, 38vw); }
@@ -577,6 +581,7 @@ body.theme-dark .chapter-ruler a.is-active i { background: #41c9e2; }
 .pano-cap b { font-family: var(--cjk-serif); font-weight: 400; font-size: .9rem; letter-spacing: .2em; color: var(--ink, #1d1a16); text-transform: none; transition: color .5s; }
 .pano-cap i { font-family: var(--serif); font-size: .95rem; letter-spacing: 0; text-transform: none; }
 .pano-cap strong { font-weight: 500; letter-spacing: .16em; }
+.pano-loc { font-family: var(--cjk-serif); font-size: .72rem; letter-spacing: .2em; text-transform: none; }
 .pano-map { position: relative; width: 148px; height: 28px; overflow: hidden; border: 1px solid currentColor; opacity: .9; }
 .pano-map img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
 .pano-map i { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border: 1.5px solid var(--ink, #1d1a16); background: rgba(255,255,255,.12); transition: border-color .5s; }
@@ -593,7 +598,7 @@ body.theme-dark .chapter-ruler a.is-active i { background: #41c9e2; }
 @media (max-width: 700px) {
   .pano-meta { grid-template-columns: 1fr auto; height: 56px; }
   .pano-stage { bottom: 56px; }
-  .pano-ratio, .pano-inspect, .pano-cap strong { display: none; }
+  .pano-ratio, .pano-inspect, .pano-cap strong, .pano-loc { display: none; }
   .pano-map { width: 104px; }
 }
 

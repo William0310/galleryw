@@ -16,7 +16,7 @@ window.PHOTO_CAPTIONS = {
   'chaka2.webp': { t: '盐湖之泪', e: 'Tears of Salt Lake', loc: '茶卡盐湖 · Chaka Salt Lake' },
   'Qinghai3.webp': { t: '风与铁塔', e: 'Pylons over the meadow', loc: '青海 · Qinghai' },
   'lake1.webp': { t: '湖与麦田', e: 'Barley, then the lake', loc: '青海湖 · Qinghai Lake' },
-  'qjpano.webp': { t: '高原草甸', e: 'Highland meadows', loc: '祁连 · Qilian' },
+  'qjpano.webp': { t: '高原草甸', e: 'Highland meadows', loc: '群加国家森林公园 · Qunjia Forest Park' },
   'pano.webp': { t: '云的影子', e: 'Cloud shadows', loc: '青海 · Qinghai' },
   'pano2.webp': { t: '无垠', e: 'Boundless', loc: '青海湖 · Qinghai Lake' },
   'ta1.webp': { t: '门里门外', e: 'Through the gate', loc: '塔尔寺 · Kumbum Monastery' },
@@ -34,17 +34,17 @@ window.PHOTO_CAPTIONS = {
 
   'xj1.webp': { t: '天光', e: 'Light breaking', loc: '伊犁 · Xinjiang' },
   'xj2.webp': { t: '山谷', e: 'The valley', loc: '新疆 · Xinjiang' },
-  'xj3.webp': { t: '雪山与河滩', e: 'Peaks above the riverbed', loc: '新疆 · Xinjiang' },
+  'xj3.webp': { t: '雪山与河滩', e: 'Peaks above the riverbed', loc: '夏塔古道 · Xiata Trail' },
   'xj4.webp': { t: '落日', e: 'Sundown', loc: '新疆 · Xinjiang' },
-  'xj5.webp': { t: '雨幕', e: 'Curtains of rain', loc: '新疆 · Xinjiang' },
+  'xj5.webp': { t: '雨幕', e: 'Curtains of rain', loc: '赛里木湖 · Sayram Lake' },
   'xj6.webp': { t: '云杉坡', e: 'Spruce slope', loc: '新疆 · Xinjiang' },
   'xj7.webp': { t: '层山', e: 'Layered ridges', loc: '新疆 · Xinjiang' },
-  'xj8.webp': { t: '河谷', e: 'River gorge', loc: '新疆 · Xinjiang' },
+  'xj8.webp': { t: '河谷', e: 'River gorge', loc: '昭苏玉湖 · Zhaosu Jade Lake' },
   'xj9.webp': { t: '马群', e: 'The herd', loc: '新疆 · Xinjiang' },
   'xj10.webp': { t: '峡谷黄昏', e: 'Canyon at dusk', loc: '安集海 · Anjihai' },
   'xj11.webp': { t: '湖水', e: 'Clear water', loc: '赛里木湖 · Sayram Lake' },
   'xinjiangnew.webp': { t: '谷口', e: 'Where the valley opens', loc: '新疆 · Xinjiang' },
-  'xinjiangnew2.webp': { t: '毡房', e: 'Yurts under low cloud', loc: '新疆 · Xinjiang' },
+  'xinjiangnew2.webp': { t: '毡房', e: 'Yurts under low cloud', loc: '那拉提 · Nalati' },
 
   'fuji1.webp': { t: '鳥居と富士', e: 'Torii and Fuji', loc: '富士山 · Mt. Fuji' },
   'fuj1.webp': { t: '湖畔', e: 'By the lake', loc: '河口湖 · Lake Kawaguchi' },
@@ -147,7 +147,7 @@ window.ALBUMS = {
   },
 
   lijiang: {
-    no: '02',
+    no: '06',
     slug: 'lijiang',
     cn: '丽江',
     zh: '丽江',
@@ -179,7 +179,7 @@ window.ALBUMS = {
   },
 
   xinjiang: {
-    no: '03',
+    no: '02',
     slug: 'xinjiang',
     cn: '新疆',
     zh: '新疆',
@@ -212,7 +212,7 @@ window.ALBUMS = {
   },
 
   japan: {
-    no: '04',
+    no: '03',
     slug: 'japan',
     cn: '日本',
     zh: '日本',
@@ -252,7 +252,7 @@ window.ALBUMS = {
   },
 
   beijing: {
-    no: '05',
+    no: '04',
     slug: 'beijing',
     cn: '北京',
     zh: '北京',
@@ -281,7 +281,7 @@ window.ALBUMS = {
   },
 
   datong: {
-    no: '06',
+    no: '05',
     slug: 'datong',
     cn: '大同',
     zh: '大同',
@@ -386,4 +386,4 @@ window.ALBUMS = {
   },
 };
 
-window.ALBUM_ORDER = ['qinghai', 'lijiang', 'xinjiang', 'japan', 'beijing', 'datong', 'misc'];
+window.ALBUM_ORDER = ['qinghai', 'xinjiang', 'japan', 'beijing', 'datong', 'lijiang', 'misc'];

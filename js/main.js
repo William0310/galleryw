@@ -99,9 +99,10 @@
 
   let FIRST_VISIT = true;
   try { FIRST_VISIT = !sessionStorage.getItem('wp_visited'); sessionStorage.setItem('wp_visited', '1'); } catch (e) {}
-  /* The loading animation plays on every visit so the preloader always covers
-     setup and prevents a flash when returning from a sub-page (revisits run at 2x). */
-  const SPEED = FIRST_VISIT ? 1 : 2;
+  /* The loading animation (山 水 城 海 爱 永恒) plays once, on the first visit of a
+     session. Coming back from an album page goes straight to the hero intro; an inline
+     script in <head> hides the preloader before first paint so it never flashes. */
+  const SPEED = 1;
 
   const counter = { v: 0 };
   const numEl = document.getElementById('preloaderNum');
@@ -109,12 +110,12 @@
   const chars = ['山', '水', '城', '海', '爱', '永恒'];
   let charIdx = 0;
 
-  const charTimer = setInterval(() => {
+  const charTimer = FIRST_VISIT ? setInterval(() => {
     charIdx = (charIdx + 1) % chars.length;
     charEl.textContent = chars[charIdx];
-  }, 360 / SPEED);
+  }, 360 / SPEED) : 0;
 
-  const countTween = gsap.to(counter, {
+  const countTween = !FIRST_VISIT ? Promise.resolve() : gsap.to(counter, {
     v: 100, duration: 2.1 / SPEED, ease: 'power2.inOut',
     onUpdate: () => { numEl.textContent = String(Math.round(counter.v)).padStart(2, '0'); },
   });
@@ -136,10 +137,16 @@
 
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.timeScale(SPEED);
-    tl.to('.preloader-inner', { opacity: 0, y: -30, duration: 0.55, ease: 'power2.in' })
-      .to('#preloader', { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '-=0.1')
-      .set('#preloader', { display: 'none' })
-      .add(() => { document.body.classList.add('theme-anim'); }, '<');
+    if (FIRST_VISIT) {
+      tl.to('.preloader-inner', { opacity: 0, y: -30, duration: 0.55, ease: 'power2.in' })
+        .to('#preloader', { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '-=0.1')
+        .set('#preloader', { display: 'none' })
+        .add(() => { document.body.classList.add('theme-anim'); }, '<');
+    } else {
+      gsap.set('#preloader', { display: 'none' });
+      document.body.classList.add('theme-anim');
+      tl.to({}, { duration: 0.85 }); // room for the hero reveal's '-=0.85' to start at 0
+    }
 
     if (!REDUCED) {
       if (heroReveal) {
@@ -407,12 +414,12 @@
 
   /* ---------- chapter ruler, header indicator & 7 dyed paper stocks ---------- */
   const CHAPTERS = [
-    { id: 'qinghai',  nextId: 'lijiang',  num: '01 / 07', name: '青海 · QINGHAI',  paper: '#F0ECE2', accent: '#A64B2A' },
-    { id: 'lijiang',  nextId: 'xinjiang', num: '02 / 07', name: '丽江 · LIJIANG',  paper: '#DCE6EF', accent: '#2C5E82' },
-    { id: 'xinjiang', nextId: 'japan',    num: '03 / 07', name: '新疆 · XINJIANG', paper: '#EFE0D1', accent: '#B85224' },
-    { id: 'japan',    nextId: 'beijing',  num: '04 / 07', name: '日本 · JAPAN',    paper: '#F3EFE7', accent: '#B84228' },
-    { id: 'beijing',  nextId: 'datong',   num: '05 / 07', name: '北京 · BEIJING',  paper: '#E9DFDE', accent: '#9E3B2B' },
-    { id: 'datong',   nextId: 'misc',     num: '06 / 07', name: '大同 · DATONG',   paper: null,      accent: null },
+    { id: 'qinghai',  nextId: 'xinjiang',  num: '01 / 07', name: '青海 · QINGHAI',  paper: '#F0ECE2', accent: '#A64B2A' },
+    { id: 'xinjiang', nextId: 'japan',    num: '02 / 07', name: '新疆 · XINJIANG', paper: '#EFE0D1', accent: '#B85224' },
+    { id: 'japan',    nextId: 'beijing',  num: '03 / 07', name: '日本 · JAPAN',    paper: '#F3EFE7', accent: '#B84228' },
+    { id: 'beijing',  nextId: 'datong',   num: '04 / 07', name: '北京 · BEIJING',  paper: '#E9DFDE', accent: '#9E3B2B' },
+    { id: 'datong',   nextId: 'lijiang',     num: '05 / 07', name: '大同 · DATONG',   paper: null,      accent: null },
+    { id: 'lijiang',  nextId: 'misc', num: '06 / 07', name: '丽江 · LIJIANG',  paper: '#DCE6EF', accent: '#2C5E82' },
     { id: 'misc',     nextId: 'about',    num: '07 / 07', name: '杂记 · MISC.',    paper: '#F3EFE7', accent: '#C2451E' },
     { id: 'about',    nextId: 'end',      num: 'AFTERWORD', name: '后记 · ABOUT',  paper: '#F3EFE7', accent: '#C2451E' },
   ];
@@ -475,7 +482,7 @@
     ScrollTrigger.create({
       trigger: sec,
       start: isDatong ? 'top 55%' : 'top 58%',
-      endTrigger: isDatong ? '#misc' : undefined,
+      endTrigger: isDatong ? '#lijiang' : undefined,
       end: isDatong ? 'top 55%' : (sec.id === 'end' ? '+=100000' : 'bottom 42%'),
       refreshPriority: -1,
       invalidateOnRefresh: true,

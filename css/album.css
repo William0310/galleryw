@@ -510,9 +510,14 @@ body.album-body.theme-dark {
   aspect-ratio: auto;
 }
 
+.ph--strip { position: relative; }
+/* The caption hangs below the photo instead of taking part in the layout, so a
+   long line can wrap as it likes without lifting its photo out of line with the others. */
 .ph--strip .al-ph__cap {
-  width: 0;
-  min-width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
 }
 
 .ph--strip::before {

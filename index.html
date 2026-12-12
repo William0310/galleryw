@@ -10,7 +10,11 @@
 <meta property="og:image" content="assets/img/chaka1.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=41">
+<!-- The loader's six characters in one web font, so every device draws them alike
+     (iOS has no Songti; its Japanese Mincho lacks the simplified 爱, which fell back to a sans). -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&text=%E5%B1%B1%E6%B0%B4%E5%9F%8E%E6%B5%B7%E7%88%B1%E6%B0%B8%E6%81%92&display=block">
+<link rel="stylesheet" href="css/style.css?v=42">
 </head>
 <body data-theme="light">
 
@@ -20,6 +24,7 @@
 <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
 
 <!-- ======================= PRELOADER ======================= -->
+<script>try{if(sessionStorage.getItem('wp_visited'))document.documentElement.classList.add('skip-preloader')}catch(e){}</script>
 <div class="preloader" id="preloader">
   <div class="preloader-inner">
     <div class="preloader-char" id="preloaderChar">山</div>
@@ -64,11 +69,11 @@
 <!-- ======================= CHAPTER RULER (DESKTOP) ======================= -->
 <nav class="chapter-ruler" id="chapterRuler" aria-label="Album navigation">
   <a href="#qinghai"  data-scrollto="#qinghai"  data-ruler="qinghai"><i></i><span>01 青海</span></a>
-  <a href="#lijiang"  data-scrollto="#lijiang"  data-ruler="lijiang"><i></i><span>02 丽江</span></a>
-  <a href="#xinjiang" data-scrollto="#xinjiang" data-ruler="xinjiang"><i></i><span>03 新疆</span></a>
-  <a href="#japan"    data-scrollto="#japan"    data-ruler="japan"><i></i><span>04 日本</span></a>
-  <a href="#beijing"  data-scrollto="#beijing"  data-ruler="beijing"><i></i><span>05 北京</span></a>
-  <a href="#datong"   data-scrollto="#datong"   data-ruler="datong"><i></i><span>06 大同</span></a>
+  <a href="#xinjiang" data-scrollto="#xinjiang" data-ruler="xinjiang"><i></i><span>02 新疆</span></a>
+  <a href="#japan"    data-scrollto="#japan"    data-ruler="japan"><i></i><span>03 日本</span></a>
+  <a href="#beijing"  data-scrollto="#beijing"  data-ruler="beijing"><i></i><span>04 北京</span></a>
+  <a href="#datong"   data-scrollto="#datong"   data-ruler="datong"><i></i><span>05 大同</span></a>
+  <a href="#lijiang"  data-scrollto="#lijiang"  data-ruler="lijiang"><i></i><span>06 丽江</span></a>
   <a href="#misc"     data-scrollto="#misc"     data-ruler="misc"><i></i><span>07 杂记</span></a>
   <a href="#about"    data-scrollto="#about"    data-ruler="about"><i></i><span>后记</span></a>
 </nav>
@@ -85,24 +90,24 @@
       <a class="menu-direct" href="album.html?a=qinghai" data-cursor="view">open album ↗</a>
     </li>
     <li>
-      <a class="menu-jump" href="#lijiang" data-scrollto="#lijiang" data-preview="assets/img/lijiang4.webp"><em>02</em><span lang="zh">丽江</span><b>Snow Mountain Watches</b><small class="menu-count">8</small></a>
-      <a class="menu-direct" href="album.html?a=lijiang" data-cursor="view">open album ↗</a>
-    </li>
-    <li>
-      <a class="menu-jump" href="#xinjiang" data-scrollto="#xinjiang" data-preview="assets/img/xj8.webp"><em>03</em><span lang="zh">新疆</span><b>Where the Light Comes Down</b><small class="menu-count">11</small></a>
+      <a class="menu-jump" href="#xinjiang" data-scrollto="#xinjiang" data-preview="assets/img/xj8.webp"><em>02</em><span lang="zh">新疆</span><b>Where the Light Comes Down</b><small class="menu-count">13</small></a>
       <a class="menu-direct" href="album.html?a=xinjiang" data-cursor="view">open album ↗</a>
     </li>
     <li>
-      <a class="menu-jump" href="#japan" data-scrollto="#japan" data-preview="assets/img/kyoto1.webp"><em>04</em><span lang="zh">日本</span><b>Ten Thousand Gates</b><small class="menu-count">16</small></a>
+      <a class="menu-jump" href="#japan" data-scrollto="#japan" data-preview="assets/img/kyoto1.webp"><em>03</em><span lang="zh">日本</span><b>Ten Thousand Gates</b><small class="menu-count">16</small></a>
       <a class="menu-direct" href="album.html?a=japan" data-cursor="view">open album ↗</a>
     </li>
     <li>
-      <a class="menu-jump" href="#beijing" data-scrollto="#beijing" data-preview="assets/img/yih3.webp"><em>05</em><span lang="zh">北京</span><b>Garden of Ripples</b><small class="menu-count">6</small></a>
+      <a class="menu-jump" href="#beijing" data-scrollto="#beijing" data-preview="assets/img/yih3.webp"><em>04</em><span lang="zh">北京</span><b>Garden of Ripples</b><small class="menu-count">6</small></a>
       <a class="menu-direct" href="album.html?a=beijing" data-cursor="view">open album ↗</a>
     </li>
     <li>
-      <a class="menu-jump" href="#datong" data-scrollto="#datong" data-preview="assets/img/datong5.webp"><em>06</em><span lang="zh">大同</span><b>Within the Walls</b><small class="menu-count">20</small></a>
+      <a class="menu-jump" href="#datong" data-scrollto="#datong" data-preview="assets/img/datong5.webp"><em>05</em><span lang="zh">大同</span><b>Within the Walls</b><small class="menu-count">20</small></a>
       <a class="menu-direct" href="album.html?a=datong" data-cursor="view">open album ↗</a>
+    </li>
+    <li>
+      <a class="menu-jump" href="#lijiang" data-scrollto="#lijiang" data-preview="assets/img/lijiang4.webp"><em>06</em><span lang="zh">丽江</span><b>Snow Mountain Watches</b><small class="menu-count">8</small></a>
+      <a class="menu-direct" href="album.html?a=lijiang" data-cursor="view">open album ↗</a>
     </li>
     <li>
       <a class="menu-jump" href="#misc" data-scrollto="#misc" data-preview="assets/img/jpg-44.webp"><em>07</em><span lang="zh">杂记</span><b>Elsewhere</b><small class="menu-count">17</small></a>
@@ -185,11 +190,11 @@
     </header>
 
     <!-- pinned panorama: dives in, travels across, settles back (same as the album pages) -->
-    <div class="pano-pin" id="panoPin" data-full="assets/img/qjpano.webp" data-caption="祁连山中 — the road over the pass (9141 × 1750)">
+    <div class="pano-pin" id="panoPin" data-full="assets/img/qjpano.webp" data-caption="祁连山中 — the road over the pass · 群加国家森林公园 (9141 × 1750)">
       <div class="pano-veil"></div>
-      <div class="pano-stage"><img class="pano-img" id="panoImg" src="assets/img/qjpano-pan.webp" width="4096" height="784" alt="Panorama of a mountain road across Qilian meadows" decoding="async"></div>
+      <div class="pano-stage"><img class="pano-img" id="panoImg" src="assets/img/qjpano-pan.webp" width="4096" height="784" alt="Panorama of a mountain road across the meadows of Qunjia National Forest Park" decoding="async"></div>
       <div class="pano-meta">
-        <span class="pano-cap"><b lang="zh">祁连山中</b><i>The road over the pass</i><strong id="panoAlt">3,120 m</strong></span>
+        <span class="pano-cap"><b lang="zh">祁连山中</b><i>The road over the pass</i><span class="pano-loc" lang="zh">群加国家森林公园</span><strong id="panoAlt">3,120 m</strong></span>
         <span class="pano-map" aria-hidden="true"><img src="assets/img/qjpano-pan.webp" alt=""><i id="panoView"></i></span>
         <span class="pano-ratio">5.22 : 1 · panorama</span>
         <button class="pano-inspect" id="panoInspectBtn" type="button" data-cursor="view">inspect 1:1 ↗</button>
@@ -233,67 +238,13 @@
     </a>
   </section>
 
-  <!-- ======================= ALBUM 02 — LIJIANG ======================= -->
-  <section class="chapter" id="lijiang">
-    <header class="chapter-head">
-      <span class="chapter-no" data-anim="fade">album 02</span>
-      <span class="chapter-cn" lang="zh" data-anim="fade">玉龙雪山</span>
-      <h2 class="chapter-title" data-anim="chars">Where the Snow<br>Mountain Watches</h2>
-      <p class="chapter-sub" data-anim="lyric">Lijiang — the Jade Dragon keeps thirteen peaks, and every street ends in one of them.</p>
-    </header>
-
-    <!-- pinned zoom reveal -->
-    <div class="zoom-pin" id="zoomPin">
-      <div class="zoom-frame" id="zoomFrame">
-        <img src="assets/img/lijiang1.webp" alt="Blue Moon Valley beneath Jade Dragon Snow Mountain" decoding="async">
-      </div>
-      <div class="zoom-text" id="zoomText">
-        <span lang="zh">蓝月谷</span>
-        <p>Blue Moon Valley — glacier water, the colour of weather</p>
-      </div>
-    </div>
-
-    <div class="trio">
-      <figure class="ph" data-speed="0.1" data-cursor="view">
-        <div class="ph-frame"><img src="assets/img/lij1.webp" alt="Golden meadow before the snow peaks" loading="lazy" decoding="async"></div>
-        <figcaption><span>№04</span>the dry meadow at 3,200 m</figcaption>
-      </figure>
-      <figure class="ph" data-speed="-0.1" data-cursor="view">
-        <div class="ph-frame"><img src="assets/img/lijiang4.webp" alt="Snow peaks of the Jade Dragon range" loading="lazy" decoding="async"></div>
-        <figcaption><span>№05</span>thirteen peaks, counted twice</figcaption>
-      </figure>
-      <figure class="ph" data-speed="0.16" data-cursor="view">
-        <div class="ph-frame"><img src="assets/img/lij2.webp" alt="A woven wreath framing the sunset peaks" loading="lazy" decoding="async"></div>
-        <figcaption><span>№06</span>the mountain, framed by someone’s wish</figcaption>
-      </figure>
-    </div>
-
-    <a class="album-link album-gate" href="album.html?a=lijiang" data-cursor="view">
-      <div class="album-gate-meta">
-        <span>END OF ALBUM 02 · <span lang="zh">卷二终 · 丽江</span></span>
-        <span>4 OF 8 PHOTOGRAPHS SHOWN HERE</span>
-      </div>
-      <div class="album-gate-main">
-        <div class="album-gate-copy">
-          <em>Open the full LIJIANG album</em>
-          <small>+4 unseen photographs · glacier &amp; prayer flags <span class="album-arrow">→</span></small>
-        </div>
-        <div class="album-thumbs" aria-hidden="true">
-          <img src="assets/img/lijiang3.webp" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/cow.webp" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/mainli.webp" alt="" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </a>
-  </section>
-
-  <!-- ======================= ALBUM 03 — XINJIANG (flagship, dark) ======================= -->
+  <!-- ======================= ALBUM 02 — XINJIANG (flagship, dark) ======================= -->
   <!-- theme is driven by js/xinjiang.js (not the generic [data-theme-dark]
        handler): this chapter's pinned scene grows it well past its own
        measured box, so the dark ground is anchored to #japan instead -->
   <section class="chapter chapter-xj" id="xinjiang">
     <header class="chapter-head">
-      <span class="chapter-no" data-anim="fade">album 03 · flagship</span>
+      <span class="chapter-no" data-anim="fade">album 02 · flagship</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">天山南北</span>
       <h2 class="chapter-title" data-anim="chars">Where the Light<br>Comes Down</h2>
       <p class="chapter-sub" data-anim="lyric">Xinjiang — a sixth of a country, where the mountains make their own weather and the light arrives in columns.</p>
@@ -321,15 +272,15 @@
          page, these show each photograph WHOLE — the cap adapts to the
          viewport, so nothing is cut off on any screen. See .xj-plate. -->
     <figure class="ph xj-plate xj-portrait" data-cursor="view">
-      <div class="ph-frame"><img src="assets/img/xj8.webp" width="1833" height="2750" alt="A turquoise reservoir in a canyon under alpenglow peaks" loading="lazy" decoding="async"></div>
-      <figcaption><span>№07</span>the reservoir keeps a turquoise nobody mixed</figcaption>
+      <div class="ph-frame"><img src="assets/img/xj8.webp" width="1833" height="2750" alt="A turquoise reservoir in a canyon under alpenglow peaks, Jade Lake, Zhaosu" loading="lazy" decoding="async"></div>
+      <figcaption><span>№07</span>the reservoir keeps a turquoise nobody mixed · <span class="fc-loc" lang="zh">昭苏玉湖</span></figcaption>
     </figure>
 
     <blockquote class="pull" data-anim="lyric"><span lang="zh">山高，云低，光自有征途。</span><br>High mountains, low cloud — the light finds its own way down.</blockquote>
 
     <figure class="ph xj-plate xj-landscape" data-cursor="view">
-      <div class="ph-frame"><img src="assets/img/xj3.webp" width="2800" height="1867" alt="Glaciated peaks above spruce forest and a braided river bed" loading="lazy" decoding="async"></div>
-      <figcaption><span>№08</span>雪岭 — the snow line, drawn once and never revised</figcaption>
+      <div class="ph-frame"><img src="assets/img/xj3.webp" width="2800" height="1867" alt="Glaciated peaks above spruce forest and a braided river bed on the Xiata Trail" loading="lazy" decoding="async"></div>
+      <figcaption><span>№08</span>雪岭 — the snow line, drawn once and never revised · <span class="fc-loc" lang="zh">夏塔古道</span></figcaption>
     </figure>
 
     <figure class="ph xj-plate xj-pano" data-cursor="view">
@@ -339,13 +290,13 @@
 
     <a class="album-link album-gate" href="album.html?a=xinjiang" data-cursor="view">
       <div class="album-gate-meta">
-        <span>END OF ALBUM 03 · <span lang="zh">卷三终 · 新疆</span></span>
-        <span>4 OF 11 PHOTOGRAPHS SHOWN HERE</span>
+        <span>END OF ALBUM 02 · <span lang="zh">卷二终 · 新疆</span></span>
+        <span>4 OF 13 PHOTOGRAPHS SHOWN HERE</span>
       </div>
       <div class="album-gate-main">
         <div class="album-gate-copy">
           <em>Open the full XINJIANG album</em>
-          <small>+7 unseen photographs · Sayram &amp; Anjihai <span class="album-arrow">→</span></small>
+          <small>+9 unseen photographs · Sayram, Nalati &amp; Xiata <span class="album-arrow">→</span></small>
         </div>
         <div class="album-thumbs" aria-hidden="true">
           <img src="assets/img/xj2.webp" alt="" loading="lazy" decoding="async">
@@ -356,10 +307,10 @@
     </a>
   </section>
 
-  <!-- ======================= ALBUM 04 — JAPAN ======================= -->
+  <!-- ======================= ALBUM 03 — JAPAN ======================= -->
   <section class="chapter" id="japan">
     <header class="chapter-head">
-      <span class="chapter-no" data-anim="fade">album 04</span>
+      <span class="chapter-no" data-anim="fade">album 03</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">日本紀行</span>
       <h2 class="chapter-title" data-anim="chars">Ten Thousand<br>Gates</h2>
       <p class="chapter-sub" data-anim="lyric">Japan — a country that files its miracles neatly: one volcano, ten thousand torii, trains on time.</p>
@@ -394,7 +345,7 @@
 
     <a class="album-link album-gate" href="album.html?a=japan" data-cursor="view">
       <div class="album-gate-meta">
-        <span>END OF ALBUM 04 · <span lang="zh">卷四终 · 日本</span></span>
+        <span>END OF ALBUM 03 · <span lang="zh">卷三终 · 日本</span></span>
         <span>4 OF 16 PHOTOGRAPHS SHOWN HERE</span>
       </div>
       <div class="album-gate-main">
@@ -411,10 +362,10 @@
     </a>
   </section>
 
-  <!-- ======================= ALBUM 05 — BEIJING ======================= -->
+  <!-- ======================= ALBUM 04 — BEIJING ======================= -->
   <section class="chapter" id="beijing">
     <header class="chapter-head">
-      <span class="chapter-no" data-anim="fade">album 05</span>
+      <span class="chapter-no" data-anim="fade">album 04</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">颐和园</span>
       <h2 class="chapter-title" data-anim="chars">The Garden of<br>Clear Ripples</h2>
       <p class="chapter-sub" data-anim="lyric">Beijing — the Summer Palace at closing hour, when the lake gets the light to itself.</p>
@@ -438,7 +389,7 @@
 
     <a class="album-link album-gate" href="album.html?a=beijing" data-cursor="view">
       <div class="album-gate-meta">
-        <span>END OF ALBUM 05 · <span lang="zh">卷五终 · 北京</span></span>
+        <span>END OF ALBUM 04 · <span lang="zh">卷四终 · 北京</span></span>
         <span>3 OF 6 PHOTOGRAPHS SHOWN HERE</span>
       </div>
       <div class="album-gate-main">
@@ -455,10 +406,10 @@
     </a>
   </section>
 
-  <!-- ======================= ALBUM 06 — DATONG ======================= -->
+  <!-- ======================= ALBUM 05 — DATONG ======================= -->
   <section class="chapter chapter-dark" id="datong" data-theme-dark>
     <header class="chapter-head">
-      <span class="chapter-no" data-anim="fade">album 06</span>
+      <span class="chapter-no" data-anim="fade">album 05</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">大同</span>
       <h2 class="chapter-title" data-anim="chars">Within<br>the Walls</h2>
       <p class="chapter-sub" data-anim="lyric">Datong — an old northern capital, where the temples keep their shadow and a thousand years of gilding waits in the dark.</p>
@@ -492,7 +443,7 @@
 
     <a class="album-link album-gate" href="album.html?a=datong" data-cursor="view">
       <div class="album-gate-meta">
-        <span>END OF ALBUM 06 · <span lang="zh">卷六终 · 大同</span></span>
+        <span>END OF ALBUM 05 · <span lang="zh">卷五终 · 大同</span></span>
         <span>4 OF 20 PHOTOGRAPHS SHOWN HERE</span>
       </div>
       <div class="album-gate-main">
@@ -504,6 +455,60 @@
           <img src="assets/img/datong10.webp" alt="" loading="lazy" decoding="async">
           <img src="assets/img/datong-bright7-pan.webp" alt="" loading="lazy" decoding="async">
           <img src="assets/img/datong6.webp" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ======================= ALBUM 06 — LIJIANG ======================= -->
+  <section class="chapter" id="lijiang">
+    <header class="chapter-head">
+      <span class="chapter-no" data-anim="fade">album 06</span>
+      <span class="chapter-cn" lang="zh" data-anim="fade">玉龙雪山</span>
+      <h2 class="chapter-title" data-anim="chars">Where the Snow<br>Mountain Watches</h2>
+      <p class="chapter-sub" data-anim="lyric">Lijiang — the Jade Dragon keeps thirteen peaks, and every street ends in one of them.</p>
+    </header>
+
+    <!-- pinned zoom reveal -->
+    <div class="zoom-pin" id="zoomPin">
+      <div class="zoom-frame" id="zoomFrame">
+        <img src="assets/img/lijiang1.webp" alt="Blue Moon Valley beneath Jade Dragon Snow Mountain" decoding="async">
+      </div>
+      <div class="zoom-text" id="zoomText">
+        <span lang="zh">蓝月谷</span>
+        <p>Blue Moon Valley — glacier water, the colour of weather</p>
+      </div>
+    </div>
+
+    <div class="trio">
+      <figure class="ph" data-speed="0.1" data-cursor="view">
+        <div class="ph-frame"><img src="assets/img/lij1.webp" alt="Golden meadow before the snow peaks" loading="lazy" decoding="async"></div>
+        <figcaption><span>№04</span>the dry meadow at 3,200 m</figcaption>
+      </figure>
+      <figure class="ph" data-speed="-0.1" data-cursor="view">
+        <div class="ph-frame"><img src="assets/img/lijiang4.webp" alt="Snow peaks of the Jade Dragon range" loading="lazy" decoding="async"></div>
+        <figcaption><span>№05</span>thirteen peaks, counted twice</figcaption>
+      </figure>
+      <figure class="ph" data-speed="0.16" data-cursor="view">
+        <div class="ph-frame"><img src="assets/img/lij2.webp" alt="A woven wreath framing the sunset peaks" loading="lazy" decoding="async"></div>
+        <figcaption><span>№06</span>the mountain, framed by someone’s wish</figcaption>
+      </figure>
+    </div>
+
+    <a class="album-link album-gate" href="album.html?a=lijiang" data-cursor="view">
+      <div class="album-gate-meta">
+        <span>END OF ALBUM 06 · <span lang="zh">卷六终 · 丽江</span></span>
+        <span>4 OF 8 PHOTOGRAPHS SHOWN HERE</span>
+      </div>
+      <div class="album-gate-main">
+        <div class="album-gate-copy">
+          <em>Open the full LIJIANG album</em>
+          <small>+4 unseen photographs · glacier &amp; prayer flags <span class="album-arrow">→</span></small>
+        </div>
+        <div class="album-thumbs" aria-hidden="true">
+          <img src="assets/img/lijiang3.webp" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/cow.webp" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/mainli.webp" alt="" loading="lazy" decoding="async">
         </div>
       </div>
     </a>
@@ -623,7 +628,7 @@
 <script src="js/sound.js?v=8"></script>
 <script src="js/lightbox.js?v=1"></script>
 <script src="js/pano.js?v=3"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=10"></script>
 <script src="js/xinjiang.js?v=12"></script>
 <script src="js/transition.js?v=3"></script>
 <script src="js/focus.js?v=4"></script>
