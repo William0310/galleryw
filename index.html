@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/chaka1.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=38">
 </head>
 <body data-theme="light">
 
@@ -164,7 +164,7 @@
 
   <!-- ======================= MANIFESTO ======================= -->
   <section class="manifesto">
-    <p class="manifesto-text" data-anim="words">
+    <p class="manifesto-text" data-anim="lyric">
       Between the salt lakes of Qinghai and the light-struck ranges of the Tianshan,
       between Fuji’s quiet slope and the painted halls of Datong —
       this is a record of <em>light</em>, kept while walking.
@@ -181,22 +181,18 @@
       <span class="chapter-no" data-anim="fade">album 01</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">青海高原</span>
       <h2 class="chapter-title" data-anim="chars">The Highland<br>Light</h2>
-      <p class="chapter-sub" data-anim="fade">Qinghai — 3,000 metres up, the sky is a mirror and the grass runs to every horizon.</p>
+      <p class="chapter-sub" data-anim="lyric">Qinghai — 3,000 metres up, the sky is a mirror and the grass runs to every horizon.</p>
     </header>
 
-    <!-- pinned WebGL panorama pan (4096px GPU texture; 9141px full plate on inspect) -->
+    <!-- pinned panorama: dives in, travels across, settles back (same as the album pages) -->
     <div class="pano-pin" id="panoPin" data-full="assets/img/qjpano.webp" data-caption="祁连山中 — the road over the pass (9141 × 1750)">
-      <canvas class="pano-canvas" id="panoCanvas" aria-hidden="true"></canvas>
-      <img class="pano-fallback" id="panoFallback" src="assets/img/qjpano-pan.webp" alt="Panorama of a mountain road across Qilian meadows" decoding="async">
-      <div class="pano-hud">
-        <div class="pano-caption">
-          <span>祁连山中 — the road over the pass · <strong id="panoAlt">3,120 m</strong></span>
-          <div class="pano-actions">
-            <span class="pano-hint">keep scrolling, the valley turns</span>
-            <button class="pano-inspect" id="panoInspectBtn" type="button" data-cursor="view">inspect 1:1 ↗</button>
-          </div>
-        </div>
-        <div class="pano-progress"><div class="pano-progress-fill" id="panoProgressFill"></div></div>
+      <div class="pano-veil"></div>
+      <div class="pano-stage"><img class="pano-img" id="panoImg" src="assets/img/qjpano-pan.webp" width="4096" height="784" alt="Panorama of a mountain road across Qilian meadows" decoding="async"></div>
+      <div class="pano-meta">
+        <span class="pano-cap"><b lang="zh">祁连山中</b><i>The road over the pass</i><strong id="panoAlt">3,120 m</strong></span>
+        <span class="pano-map" aria-hidden="true"><img src="assets/img/qjpano-pan.webp" alt=""><i id="panoView"></i></span>
+        <span class="pano-ratio">5.22 : 1 · panorama</span>
+        <button class="pano-inspect" id="panoInspectBtn" type="button" data-cursor="view">inspect 1:1 ↗</button>
       </div>
     </div>
 
@@ -211,7 +207,7 @@
       </figure>
     </div>
 
-    <blockquote class="pull" data-anim="words"><span lang="zh">盐湖之上，天空照见自己。</span><br>Above the salt, the sky studies its own face.</blockquote>
+    <blockquote class="pull" data-anim="lyric"><span lang="zh">盐湖之上，天空照见自己。</span><br>Above the salt, the sky studies its own face.</blockquote>
 
     <figure class="ph full" data-cursor="view">
       <div class="ph-frame deep"><img src="assets/img/qh10.webp" alt="Burning sunset over Qinghai Lake" loading="lazy" data-deep decoding="async"></div>
@@ -243,7 +239,7 @@
       <span class="chapter-no" data-anim="fade">album 02</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">玉龙雪山</span>
       <h2 class="chapter-title" data-anim="chars">Where the Snow<br>Mountain Watches</h2>
-      <p class="chapter-sub" data-anim="fade">Lijiang — the Jade Dragon keeps thirteen peaks, and every street ends in one of them.</p>
+      <p class="chapter-sub" data-anim="lyric">Lijiang — the Jade Dragon keeps thirteen peaks, and every street ends in one of them.</p>
     </header>
 
     <!-- pinned zoom reveal -->
@@ -284,7 +280,7 @@
         </div>
         <div class="album-thumbs" aria-hidden="true">
           <img src="assets/img/lijiang3.webp" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/lijiang5.webp" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/cow.webp" alt="" loading="lazy" decoding="async">
           <img src="assets/img/mainli.webp" alt="" loading="lazy" decoding="async">
         </div>
       </div>
@@ -300,7 +296,7 @@
       <span class="chapter-no" data-anim="fade">album 03 · flagship</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">天山南北</span>
       <h2 class="chapter-title" data-anim="chars">Where the Light<br>Comes Down</h2>
-      <p class="chapter-sub" data-anim="fade">Xinjiang — a sixth of a country, where the mountains make their own weather and the light arrives in columns.</p>
+      <p class="chapter-sub" data-anim="lyric">Xinjiang — a sixth of a country, where the mountains make their own weather and the light arrives in columns.</p>
     </header>
 
     <!-- FLAGSHIP: WebGL god-ray panorama, pinned + scroll-scrubbed -->
@@ -329,7 +325,7 @@
       <figcaption><span>№07</span>the reservoir keeps a turquoise nobody mixed</figcaption>
     </figure>
 
-    <blockquote class="pull" data-anim="words"><span lang="zh">山高，云低，光自有征途。</span><br>High mountains, low cloud — the light finds its own way down.</blockquote>
+    <blockquote class="pull" data-anim="lyric"><span lang="zh">山高，云低，光自有征途。</span><br>High mountains, low cloud — the light finds its own way down.</blockquote>
 
     <figure class="ph xj-plate xj-landscape" data-cursor="view">
       <div class="ph-frame"><img src="assets/img/xj3.webp" width="2800" height="1867" alt="Glaciated peaks above spruce forest and a braided river bed" loading="lazy" decoding="async"></div>
@@ -366,7 +362,7 @@
       <span class="chapter-no" data-anim="fade">album 04</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">日本紀行</span>
       <h2 class="chapter-title" data-anim="chars">Ten Thousand<br>Gates</h2>
-      <p class="chapter-sub" data-anim="fade">Japan — a country that files its miracles neatly: one volcano, ten thousand torii, trains on time.</p>
+      <p class="chapter-sub" data-anim="lyric">Japan — a country that files its miracles neatly: one volcano, ten thousand torii, trains on time.</p>
     </header>
 
     <!-- aperture reveal -->
@@ -421,7 +417,7 @@
       <span class="chapter-no" data-anim="fade">album 05</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">颐和园</span>
       <h2 class="chapter-title" data-anim="chars">The Garden of<br>Clear Ripples</h2>
-      <p class="chapter-sub" data-anim="fade">Beijing — the Summer Palace at closing hour, when the lake gets the light to itself.</p>
+      <p class="chapter-sub" data-anim="lyric">Beijing — the Summer Palace at closing hour, when the lake gets the light to itself.</p>
     </header>
 
     <div class="grid">
@@ -465,7 +461,7 @@
       <span class="chapter-no" data-anim="fade">album 06</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">大同</span>
       <h2 class="chapter-title" data-anim="chars">Within<br>the Walls</h2>
-      <p class="chapter-sub" data-anim="fade">Datong — an old northern capital, where the temples keep their shadow and a thousand years of gilding waits in the dark.</p>
+      <p class="chapter-sub" data-anim="lyric">Datong — an old northern capital, where the temples keep their shadow and a thousand years of gilding waits in the dark.</p>
     </header>
 
     <!-- pinned roofs → inner hall reveal -->
@@ -519,7 +515,7 @@
       <span class="chapter-no" data-anim="fade">album 07</span>
       <span class="chapter-cn" lang="zh" data-anim="fade">杂记</span>
       <h2 class="chapter-title" data-anim="chars">Elsewhere &amp;<br>After Dark</h2>
-      <p class="chapter-sub" data-anim="fade">Odds and ends from the road — Pacific fog at Golden Gate, Lands End trails, and Chongqing after midnight.</p>
+      <p class="chapter-sub" data-anim="lyric">Odds and ends from the road — Pacific fog at Golden Gate, Lands End trails, and Chongqing after midnight.</p>
     </header>
 
     <!-- pinned dusk horizon reveal -->
@@ -544,7 +540,7 @@
       </figure>
     </div>
 
-    <blockquote class="pull" data-anim="words"><span lang="zh">光在路的尽头。</span><br>The light waits at the end of the road.</blockquote>
+    <blockquote class="pull" data-anim="lyric"><span lang="zh">光在路的尽头。</span><br>The light waits at the end of the road.</blockquote>
 
     <figure class="ph full" data-cursor="view">
       <div class="ph-frame deep"><img src="assets/img/IMG_0353.webp" alt="Sunset reflection across wet sand at low tide" loading="lazy" data-deep decoding="async"></div>
@@ -626,9 +622,9 @@
 <script src="libs/lenis.min.js?v=2"></script>
 <script src="js/sound.js?v=8"></script>
 <script src="js/lightbox.js?v=1"></script>
-<script src="js/pano.js?v=1"></script>
-<script src="js/main.js?v=7"></script>
-<script src="js/xinjiang.js?v=10"></script>
+<script src="js/pano.js?v=3"></script>
+<script src="js/main.js?v=8"></script>
+<script src="js/xinjiang.js?v=12"></script>
 <script src="js/transition.js?v=3"></script>
 <script src="js/focus.js?v=4"></script>
 </body>

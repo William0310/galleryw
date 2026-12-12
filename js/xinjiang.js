@@ -191,7 +191,15 @@
       state.imgAsp = img.naturalWidth / img.naturalHeight;
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      } catch (err) {
+        // Opened as a local file, the browser won't let WebGL read the image.
+        // The still + CSS light shafts carry the scene instead.
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        state.ready = false;
+        return;
+      }
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       state.ready = true;
       // Paint one frame straight away, even though the scene is still far
@@ -277,11 +285,13 @@
       .to('#xjPinText', { opacity: 0, y: -26, duration: 0.22 }, 0.72);
 
     // the still fallback pans too, for the no-WebGL case
-    if (!glScene) {
+    {
       gsap.fromTo('#xjFallback',
         { objectPosition: '0% 50%' },
         {
           objectPosition: '100% 50%', ease: 'none',
+          // the CSS light shafts follow the sun across the photo as it pans
+          onUpdate() { pin.querySelector('.xj-rays')?.style.setProperty('--pan', (68 - this.progress() * 40).toFixed(2)); },
           scrollTrigger: { trigger: '#xjPin', start: 'top top', end: '+=180%', scrub: 0.6 },
         });
     }
@@ -305,6 +315,20 @@
       });
     },
   });
+
+  // Light shafts for the still (no-WebGL case): they lean toward the pointer like the GL sun.
+  if (pin && !REDUCED) {
+    const rays = document.createElement('div');
+    rays.className = 'xj-rays'; rays.setAttribute('aria-hidden', 'true');
+    pin.querySelector('.xj-pin-text').before(rays);
+    rays.style.setProperty('--pan', '68');
+    const nx = gsap.quickTo(rays, '--px', { duration: 1.2, ease: 'power2.out' });
+    const ny = gsap.quickTo(rays, '--py', { duration: 1.2, ease: 'power2.out' });
+    window.addEventListener('mousemove', (e) => {
+      nx(((e.clientX / innerWidth) * 2 - 1) * 4.5);
+      ny(-(1 - (e.clientY / innerHeight) * 2) * 3);
+    }, { passive: true });
+  }
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();

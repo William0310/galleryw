@@ -105,6 +105,37 @@
     return fig;
   }
 
+  /* ---------- line drawings: one per chapter, drawn by scrolling ---------- */
+  // viewBox 0 0 400 160. Each is a few strokes, the way you'd sketch the place in a notebook.
+  const pagoda = (() => {
+    let d = 'M200 6 L200 26 M196 14 L204 14 M196 20 L204 20 ';
+    for (let i = 0; i < 5; i++) {
+      const y = 34 + i * 24, w = 34 + i * 9;
+      d += `M${200 - w - 8} ${y + 3} Q${200 - w} ${y + 2} ${200 - w + 10} ${y - 4} L${200 + w - 10} ${y - 4} Q${200 + w} ${y + 2} ${200 + w + 8} ${y + 3} `;
+      d += `M${200 - w * 0.62} ${y} L${200 - w * 0.62} ${y + 19} M${200 + w * 0.62} ${y} L${200 + w * 0.62} ${y + 19} `;
+    }
+    return d + 'M120 156 L280 156';
+  })();
+  const ART = {
+    fuji: 'M8 150 L148 44 Q160 36 172 38 L228 38 Q240 36 252 44 L392 150 M148 44 L162 64 L176 52 L190 70 L204 54 L218 68 L232 52 L252 44 M296 52 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M70 156 L330 156 M120 164 L280 164',
+    kyoto: pagoda,
+    tokyo: 'M200 8 L200 22 M200 22 L172 156 M200 22 L228 156 M190 70 L210 70 M184 102 L216 102 M178 132 L222 132 M190 70 L216 102 M210 70 L184 102 M184 102 L222 132 M216 102 L178 132 M20 156 L20 110 L56 110 L56 156 M64 156 L64 84 L96 84 L96 156 M104 156 L104 122 L140 122 L140 156 M260 156 L260 100 L292 100 L292 156 M300 156 L300 128 L340 128 L340 156 M348 156 L348 90 L380 90 L380 156 M8 156 L392 156',
+    grotto: 'M110 156 L110 76 Q110 18 200 18 Q290 18 290 76 L290 156 M168 74 a32 32 0 1 0 64 0 a32 32 0 1 0 -64 0 M187 76 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 M152 150 Q156 104 200 94 Q244 104 248 150 M136 154 L264 154',
+    volcano: 'M4 152 Q70 150 110 96 L146 92 Q196 150 270 152 M110 96 Q128 104 146 92 M200 152 Q270 150 300 112 L326 110 Q360 150 396 152 M300 112 Q313 118 326 110 M40 128 Q60 122 80 128 M300 60 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0',
+    bridge: 'M4 60 L110 40 Q200 128 290 40 L396 60 M110 156 L110 24 M290 156 L290 24 M100 40 L120 40 M280 40 L300 40 M4 120 L396 120 M140 72 L140 120 M170 92 L170 120 M200 100 L200 120 M230 92 L230 120 M260 72 L260 120 M40 52 L40 120 M360 52 L360 120 M20 140 Q60 134 100 140 M300 146 Q340 140 380 146',
+    city: 'M10 156 L10 96 L40 96 L40 156 M40 156 L40 70 L76 70 L76 156 M76 156 L76 110 L110 110 L110 156 M110 156 L110 52 L150 52 L150 156 M150 156 L150 86 L188 86 L188 156 M250 156 L250 62 L286 62 L286 156 M286 156 L286 100 L322 100 L322 156 M322 156 L322 44 L358 44 L358 156 M358 156 L358 116 L392 116 L392 156 M120 70 L140 70 M120 90 L140 90 M332 64 L348 64 M332 84 L348 84 M0 30 Q200 70 400 26 M214 49 L214 58 M200 58 L228 58 L228 78 L200 78 Z',
+  };
+  const artSvg = (name) => (ART[name] ? `<svg class="b-art" viewBox="0 0 400 170" aria-hidden="true"><path d="${ART[name]}"/></svg>` : '');
+
+  // Forbidden City gate studs: nine rows of nine.
+  const studs = () => {
+    let c = '';
+    for (let r = 0; r < 9; r++) for (let k = 0; k < 9; k++) c += `<circle cx="${10 + k * 20}" cy="${10 + r * 20}" r="5.2"/>`;
+    return `<svg class="b-studs" viewBox="0 0 180 180" aria-hidden="true">${c}</svg>`;
+  };
+  // A small auspicious cloud.
+  const cloud = '<svg class="b-art b-art--cloud" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 46 Q2 30 18 28 Q20 12 38 16 Q46 2 64 10 Q80 2 88 18 Q106 16 108 32 Q118 40 108 48 L14 48 Q8 48 8 46 M30 48 Q36 40 46 46 M62 48 Q70 38 80 46"/></svg>';
+
   /* ---------- render hero + blocks + next ---------- */
   const main = document.getElementById('albumMain');
   const allIds = uniquePhotoIds(album);
@@ -162,33 +193,31 @@
       return s;
     },
     pano(b) {
+      // The panorama first sits small, whole, on the page. Scrolling dives into it — the
+      // room dims, the picture grows to the full height of the screen — then travels across
+      // it, with a map below showing which part you're looking at; then it settles back.
       const s = document.createElement('section');
       s.className = 'b b-pano';
       const m = metaOf(b.id);
       const c = captionOf(b.id);
       const mapThumb = PAN_SRCS[b.id] || `assets/img/${b.id}`;
       s.style.setProperty('--ar', m.ar.toFixed(4));
-
-      const pin = document.createElement('div');
-      pin.className = 'b-pano__pin';
-      const track = document.createElement('div');
-      track.className = 'b-pano__track';
-      track.append(makeFigure(b.id, { caption: false, className: 'ph--pano', eager: true, usePan: true }));
-
-      const metaBar = document.createElement('div');
-      metaBar.className = 'b-pano__meta';
-      metaBar.innerHTML = `
-        <div class="b-pano__cap">
-          ${c.t ? `<span class="al-ph__t">${esc(c.t)}</span>` : ''}
-          ${c.e ? `<span class="al-ph__e">${esc(c.e)}</span>` : ''}
-          ${c.loc ? `<span class="al-ph__loc">${esc(c.loc)}</span>` : ''}
-        </div>
-        <div class="b-pano__map" aria-hidden="true"><img src="${mapThumb}" alt=""><i></i></div>
-        <span class="b-pano__ratio">${m.ar.toFixed(2)} : 1 · panorama</span>
-        <button class="b-pano__inspect" type="button" data-open="${b.id}" data-cursor="view">inspect 1:1 ↗</button>`;
-
-      pin.append(track, metaBar);
-      s.append(pin);
+      s.innerHTML = `
+        <div class="b-pano__pin">
+          <div class="b-pano__veil"></div>
+          <div class="b-pano__stage"></div>
+          <div class="b-pano__meta">
+            <div class="b-pano__cap">
+              ${c.t ? `<span class="al-ph__t">${esc(c.t)}</span>` : ''}
+              ${c.e ? `<span class="al-ph__e">${esc(c.e)}</span>` : ''}
+              ${c.loc ? `<span class="al-ph__loc">${esc(c.loc)}</span>` : ''}
+            </div>
+            <div class="b-pano__map" aria-hidden="true"><img src="${mapThumb}" alt=""><i></i></div>
+            <span class="b-pano__ratio">${m.ar.toFixed(2)} : 1 · panorama</span>
+            <button class="b-pano__inspect" type="button" data-open="${b.id}" data-cursor="view">inspect 1:1 ↗</button>
+          </div>
+        </div>`;
+      s.querySelector('.b-pano__stage').append(makeFigure(b.id, { caption: false, className: 'ph--pano', eager: true, usePan: true }));
       return s;
     },
     strip(b) {
@@ -224,13 +253,17 @@
       const s = document.createElement('section');
       s.className = 'b b-chapter';
       if (b.palette) s.dataset.palette = JSON.stringify(b.palette);
-      s.innerHTML = `<span class="b-chapter__num" lang="zh">${esc(b.num)}</span><h2 class="b-chapter__zh" lang="zh">${esc(b.zh)}</h2><p class="b-chapter__en">${esc(b.en)}</p><span class="b-chapter__rule"></span>`;
+      s.innerHTML = `${artSvg(b.art)}<span class="b-chapter__num" lang="zh">${esc(b.num)}</span><h2 class="b-chapter__zh" lang="zh">${esc(b.zh)}</h2><p class="b-chapter__en">${esc(b.en)}</p><span class="b-chapter__rule"></span>`;
       return s;
     },
     quote(b) {
       const s = document.createElement('section');
       s.className = 'b b-quote';
-      s.innerHTML = `<p class="b-quote__zh" lang="zh">${esc(b.zh)}</p><p class="b-quote__en">${esc(b.en)}</p>`;
+      // Set vertically, the way it would be brushed; each character inks in as you scroll.
+      s.className = 'b b-quote b-quote--v';
+      const chars = [...b.zh].map((ch) => `<span>${esc(ch)}</span>`).join('');
+      const orn = b.ornament === 'studs' ? studs() : b.ornament === 'cloud' ? cloud : '';
+      s.innerHTML = `<div class="b-quote__orn">${orn}</div><p class="b-quote__zh" lang="zh">${chars}</p><p class="b-quote__en">${esc(b.en)}</p>`;
       return s;
     },
     marquee(b) {
@@ -458,17 +491,73 @@
     });
   }
 
+  function setupDive(section, pinId) {
+    const pin = section.querySelector('.b-pano__pin');
+    const stage = section.querySelector('.b-pano__stage');
+    const fig = stage.querySelector('.al-ph');
+    const veil = section.querySelector('.b-pano__veil');
+    const view = section.querySelector('.b-pano__map i');
+    const ar = metaOf(fig.dataset.id).ar;
+    // Geometry, recomputed on every refresh: the picture is laid out at the full height of the
+    // stage, and scaled down for the "on the page" state.
+    const g = {};
+    const measure = () => {
+      g.W = stage.clientWidth; g.H = stage.clientHeight;
+      g.w = g.H * ar;
+      const pad = Math.min(72, g.W * 0.06);
+      g.s0 = Math.min((g.W - 2 * pad) / g.w, 0.62);
+      g.x0 = (g.W - g.w * g.s0) / 2; g.y0 = (g.H - g.H * g.s0) / 2;
+      g.travel = Math.max(0, g.w - g.W);
+      fig.style.width = `${g.w}px`; fig.style.height = `${g.H}px`;
+    };
+    measure();
+    if (REDUCED || g.travel < g.W * 0.12) {
+      section.classList.add('b-pano--fit');
+      fig.style.width = ''; fig.style.height = '';
+      return;
+    }
+    // Three stretches of scroll: dive in, travel across, surface. Their lengths are in pixels
+    // of scroll, so the travel speed matches the width of the picture.
+    const ease = gsap.parseEase('power2.inOut');
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const lens = () => { const z = window.innerHeight * 0.7; return [z, g.travel * 1.1, z]; };
+    const apply = (p) => {
+      const [zi, tr, zo] = lens(), L = zi + tr + zo, d = p * L;
+      let sc, x, y, dim;
+      if (d < zi) { const k = ease(d / zi); sc = lerp(g.s0, 1, k); x = lerp(g.x0, 0, k); y = lerp(g.y0, 0, k); dim = d / zi; }
+      else if (d < zi + tr) { sc = 1; y = 0; x = -g.travel * ((d - zi) / tr); dim = 1; }
+      else { const k = ease((d - zi - tr) / zo); sc = lerp(1, g.s0, k); x = lerp(-g.travel, g.x0, k); y = lerp(0, g.y0, k); dim = 1 - (d - zi - tr) / zo; }
+      gsap.set(fig, { x, y, scale: sc });
+      veil.style.opacity = (dim * 0.94).toFixed(3);
+      section.classList.toggle('is-deep', dim > 0.5);
+      // The map frame shows exactly the part of the picture that is on screen.
+      const vis = Math.min(1, g.W / (g.w * sc));
+      const left = Math.min(1 - vis, Math.max(0, -x / (g.w * sc)));
+      view.style.width = `${vis * 100}%`; view.style.left = `${left * 100}%`;
+    };
+    gsap.set(fig, { transformOrigin: '0 0' });
+    const prog = { p: 0 };
+    gsap.to(prog, {
+      p: 1, ease: 'none',
+      onUpdate: () => apply(prog.p),
+      scrollTrigger: {
+        trigger: section, pin, start: 'top top',
+        end: () => { const [a, b, c] = lens(); return `+=${a + b + c}`; },
+        scrub: 0.5, invalidateOnRefresh: true, refreshPriority: 1, anticipatePin: 1,
+        onRefreshInit: measure,
+        onRefresh: () => apply(prog.p),
+        onToggle: (st) => window.wpSetPinned(pinId, st.isActive),
+      },
+    });
+    apply(0);
+  }
+
   // 1. Pinned sections strictly in document order
   let pinIdx = 0;
   main.querySelectorAll('.b-pano, .b-strip, .b-seq').forEach((s) => {
     const id = `al-pin-${++pinIdx}`;
     if (s.classList.contains('b-pano')) {
-      setupHorizontal(s, s.querySelector('.b-pano__pin'), s.querySelector('.b-pano__track'), {
-        map: s.querySelector('.b-pano__map i'),
-        minRatio: 0.16,
-        pinId: id,
-        onFit: () => s.classList.add('b-pano--fit'),
-      });
+      setupDive(s, id);
     } else if (s.classList.contains('b-strip')) {
       setupHorizontal(s, s.querySelector('.b-strip__pin'), s.querySelector('.b-strip__track'), {
         bar: s.querySelector('.b-strip__progress i'),
@@ -531,10 +620,30 @@
 
   // 3. Typography & chapter palette shifts (Datong dark->light, Misc dusk->night)
   if (!REDUCED) {
+    // Intro text lights up word by word as you scroll, like synced lyrics.
+    const lyric = (el, end) => {
+      const parts = [];
+      el.childNodes.forEach((n) => {
+        if (n.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((tok) => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.append(' '); return; }
+          // CJK and Japanese go character by character, other text word by word.
+          (/[\u3000-\u9fff\uff00-\uffef]/.test(tok) ? [...tok] : [tok]).forEach((t) => {
+            const w = document.createElement('span'); w.className = 'ly'; w.textContent = t; parts.push(w); frag.append(w);
+          });
+        });
+        n.replaceWith(frag);
+      });
+      gsap.set(parts, { opacity: 0.16 });
+      gsap.to(parts, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 85%', end, scrub: 0.4 } });
+    };
+    main.querySelectorAll('.b-intro__lead, .b-intro__en').forEach((el) => lyric(el, 'bottom 62%'));
+    main.querySelectorAll('.b-intro__body, .al-next__kicker').forEach((el) => lyric(el, 'bottom 50%'));
     main.querySelectorAll('.b-intro').forEach((s) => {
       gsap.from(s.children, {
         y: 26,
-        opacity: 0,
         duration: 1.0,
         stagger: 0.1,
         ease: 'power3.out',
@@ -542,10 +651,6 @@
       });
     });
 
-    main.querySelectorAll('.b-quote').forEach((s) => {
-      gsap.fromTo(s.querySelector('.b-quote__zh'), { opacity: 0.18, y: 18 }, { opacity: 1, y: 0, ease: 'none', scrollTrigger: { trigger: s, start: 'top 80%', end: 'center 50%', scrub: true } });
-      gsap.fromTo(s.querySelector('.b-quote__en'), { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: s, start: 'center 65%', end: 'center 45%', scrub: true } });
-    });
 
     main.querySelectorAll('.b-chapter').forEach((s) => {
       gsap.from(s.querySelectorAll('.b-chapter__num, .b-chapter__zh, .b-chapter__en'), {
@@ -565,6 +670,23 @@
       if (b) gsap.fromTo(b, { xPercent: -22 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
   }
+
+  // Chapter drawings draw themselves as the chapter comes up; quotes ink in a character at a time.
+  main.querySelectorAll('.b-art path').forEach((path) => {
+    const len = path.getTotalLength();
+    if (REDUCED) return;
+    gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, {
+      strokeDashoffset: 0, ease: 'none',
+      scrollTrigger: { trigger: path.closest('.b'), start: 'top 85%', end: 'center 45%', scrub: 0.6 },
+    });
+  });
+  main.querySelectorAll('.b-quote--v').forEach((s) => {
+    if (REDUCED) return;
+    const st = { trigger: s, start: 'top 75%', end: 'center 40%', scrub: 0.6 };
+    gsap.fromTo(s.querySelectorAll('.b-quote__zh span'), { opacity: 0.12 }, { opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: st });
+    const dots = s.querySelectorAll('.b-studs circle');
+    if (dots.length) gsap.fromTo(dots, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, stagger: { each: 0.02, grid: [9, 9], from: 'start' }, ease: 'back.out(3)', scrollTrigger: { trigger: s, start: 'top 85%', end: 'center 50%', scrub: 0.6 } });
+  });
 
   main.querySelectorAll('.b-counter').forEach((s) => {
     const val = s.querySelector('.b-counter__val');

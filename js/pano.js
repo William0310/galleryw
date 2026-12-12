@@ -1,284 +1,68 @@
 /* ==========================================================
-   行记 — Qinghai Pinned Panorama (Zero-Lag WebGL1 UV Pan)
-   Replaces the 9141px DOM translateX layer with a viewport-sized
-   WebGL canvas panning a 4096px GPU texture (while keeping the
-   full 9141x1750 plate available in the Lightbox + 1:1 Loupe).
+   行记 — Qilian panorama on the home page.
+   Same as the album pages: the picture first sits small and whole on the
+   page; scrolling dives into it (the room dims, it grows to the full height
+   of the screen), travels across it with a map showing which part is on
+   screen, then settles back.
    ========================================================== */
 (function () {
   'use strict';
-
   const pin = document.getElementById('panoPin');
-  const canvas = document.getElementById('panoCanvas');
-  const fallbackImg = document.getElementById('panoFallback');
-  if (!pin || !canvas) return;
+  const img = document.getElementById('panoImg');
+  if (!pin || !img || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
 
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MOBILE = window.innerWidth < 821;
-  const progressFill = document.getElementById('panoProgressFill');
+  const stage = pin.querySelector('.pano-stage');
+  const veil = pin.querySelector('.pano-veil');
+  const view = document.getElementById('panoView');
   const altEl = document.getElementById('panoAlt');
+  const ar = 4096 / 784;
 
-  const VERT = `
-    attribute vec2 aPos;
-    varying vec2 vUv;
-    void main() {
-      vUv = aPos * 0.5 + 0.5;
-      gl_Position = vec4(aPos, 0.0, 1.0);
-    }
-  `;
+  const g = {};
+  const measure = () => {
+    g.W = stage.clientWidth; g.H = stage.clientHeight; g.w = g.H * ar;
+    const pad = Math.min(72, g.W * 0.06);
+    g.s0 = Math.min((g.W - 2 * pad) / g.w, 0.62);
+    g.x0 = (g.W - g.w * g.s0) / 2; g.y0 = (g.H - g.H * g.s0) / 2;
+    g.travel = Math.max(0, g.w - g.W);
+    img.style.width = `${g.w}px`; img.style.height = `${g.H}px`;
+  };
 
-  const FRAG = `
-    precision highp float;
-    varying vec2 vUv;
-    uniform sampler2D uImage;
-    uniform float uTime;
-    uniform float uProgress;
-    uniform float uCanvasAsp;
-    uniform float uImgAsp;
-    uniform vec2  uPointer;
-    uniform float uReveal;
+  const ease = gsap.parseEase('power2.inOut');
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const lens = () => { const z = window.innerHeight * 0.7; return [z, g.travel * 1.1, z]; };
+  const apply = (p) => {
+    const [zi, tr, zo] = lens(), d = p * (zi + tr + zo);
+    let sc, x, y, dim;
+    if (d < zi) { const k = ease(d / zi); sc = lerp(g.s0, 1, k); x = lerp(g.x0, 0, k); y = lerp(g.y0, 0, k); dim = d / zi; }
+    else if (d < zi + tr) { sc = 1; y = 0; x = -g.travel * ((d - zi) / tr); dim = 1; }
+    else { const k = ease((d - zi - tr) / zo); sc = lerp(1, g.s0, k); x = lerp(-g.travel, g.x0, k); y = lerp(0, g.y0, k); dim = 1 - (d - zi - tr) / zo; }
+    gsap.set(img, { x, y, scale: sc });
+    veil.style.opacity = (dim * 0.94).toFixed(3);
+    pin.classList.toggle('is-deep', dim > 0.5);
+    const vis = Math.min(1, g.W / (g.w * sc));
+    const left = Math.min(1 - vis, Math.max(0, -x / (g.w * sc)));
+    view.style.width = `${vis * 100}%`; view.style.left = `${left * 100}%`;
+    // The road climbs to the pass, then drops into the next valley.
+    if (altEl) altEl.textContent = `${Math.round(3120 + Math.sin(left / Math.max(1 - vis, 0.01) * Math.PI) * 640).toLocaleString('en-US')} m`;
+  };
 
-    void main() {
-      float visible = clamp(uCanvasAsp / max(uImgAsp, 0.01), 0.05, 1.0);
-      float panMax = max(1.0 - visible, 0.0);
-
-      // Gentle pointer micro-pan without ever clipping UV bounds
-      float pointerShift = clamp(uPointer.x * 0.012, -0.012, 0.012);
-      float x0 = clamp(panMax * uProgress + pointerShift * (1.0 - step(panMax, 0.001)), 0.0, panMax);
-
-      // Subtle high-altitude sky wind breath concentrated in upper sky
-      float skyMask = smoothstep(0.45, 0.95, vUv.y);
-      float wind = sin(vUv.x * 5.0 + uTime * 0.35) * 0.0012 * skyMask;
-
-      vec2 uv = vec2(
-        clamp(x0 + vUv.x * visible, 0.001, 0.999),
-        clamp(vUv.y + uPointer.y * 0.006 + wind, 0.001, 0.999)
-      );
-
-      vec3 col = texture2D(uImage, uv).rgb;
-
-      // Soft edge vignette so white metadata & caption stay crisp
-      vec2 vq = vUv - 0.5;
-      col *= 1.0 - dot(vq, vq) * 0.28;
-      col *= mix(0.2, 1.0, uReveal);
-
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
-  function compile(gl, type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error(gl.getShaderInfoLog(s));
-      return null;
-    }
-    return s;
-  }
-
-  function initGL() {
-    if (REDUCED) return null;
-    const gl = canvas.getContext('webgl', {
-      antialias: false,
-      alpha: false,
-      depth: false,
-      stencil: false,
-      preserveDrawingBuffer: false,
-      powerPreference: 'high-performance',
-    });
-    if (!gl) return null;
-
-    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return null;
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      console.error(gl.getProgramInfoLog(prog));
-      return null;
-    }
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-    const u = {
-      image: gl.getUniformLocation(prog, 'uImage'),
-      time: gl.getUniformLocation(prog, 'uTime'),
-      progress: gl.getUniformLocation(prog, 'uProgress'),
-      canvasAsp: gl.getUniformLocation(prog, 'uCanvasAsp'),
-      imgAsp: gl.getUniformLocation(prog, 'uImgAsp'),
-      pointer: gl.getUniformLocation(prog, 'uPointer'),
-      reveal: gl.getUniformLocation(prog, 'uReveal'),
-    };
-
-    const state = {
-      progress: 0,
-      ready: false,
-      reveal: 0,
-      imgAsp: 4096 / 784,
-      pointer: { x: 0, y: 0 },
-      target: { x: 0, y: 0 },
-      visible: false,
-      raf: 0,
-      start: 0,
-    };
-
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([14, 14, 16]));
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.uniform1i(u.image, 0);
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.25 : 1.5);
-      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-      if (canvas.width === w && canvas.height === h) return;
-      canvas.width = w;
-      canvas.height = h;
-      gl.viewport(0, 0, w, h);
-    }
-
-    function draw(now) {
-      if (!state.start) state.start = now;
-      gl.uniform1f(u.time, (now - state.start) * 0.001);
-      gl.uniform1f(u.progress, state.progress);
-      gl.uniform1f(u.canvasAsp, canvas.width / Math.max(canvas.height, 1));
-      gl.uniform1f(u.imgAsp, state.imgAsp);
-      gl.uniform2f(u.pointer, state.pointer.x, state.pointer.y);
-      gl.uniform1f(u.reveal, state.reveal);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-
-    function frame(now) {
-      if (!state.visible) {
-        state.raf = 0;
-        return;
-      }
-      resize();
-      state.pointer.x += (state.target.x - state.pointer.x) * 0.08;
-      state.pointer.y += (state.target.y - state.pointer.y) * 0.08;
-      if (state.ready && state.reveal < 1) {
-        state.reveal = Math.min(1, state.reveal + 0.06);
-      }
-      draw(now);
-      state.raf = requestAnimationFrame(frame);
-    }
-
-    state.play = () => {
-      if (state.raf || !state.visible) return;
-      state.raf = requestAnimationFrame(frame);
-    };
-    state.stop = () => {
-      cancelAnimationFrame(state.raf);
-      state.raf = 0;
-    };
-
-    const img = new Image();
-    img.decoding = 'async';
-    const uploadTexture = () => {
-      state.imgAsp = img.naturalWidth / Math.max(img.naturalHeight, 1);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      state.ready = true;
-      state.reveal = 1;
-      resize();
-      draw(performance.now());
-      pin.classList.add('is-gl');
-    };
-
-    img.onload = () => {
-      if (typeof img.decode === 'function') {
-        img.decode().then(uploadTexture).catch(uploadTexture);
-      } else {
-        uploadTexture();
-      }
-    };
-    img.src = (fallbackImg && fallbackImg.getAttribute('src')) || 'assets/img/qjpano-pan.webp';
-
-    new IntersectionObserver(
-      (entries) => {
-        state.visible = entries[0].isIntersecting;
-        if (state.visible) state.play();
-        else state.stop();
-      },
-      { threshold: 0.01 }
-    ).observe(pin);
-
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) state.stop();
-      else state.play();
-    });
-    if (!MOBILE) {
-      window.addEventListener(
-        'mousemove',
-        (e) => {
-          state.target.x = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-          state.target.y = 1 - (e.clientY / Math.max(window.innerHeight, 1)) * 2;
-        },
-        { passive: true }
-      );
-    }
-
-    return state;
-  }
-
-  const glScene = initGL();
-
-  function updateHUD(p) {
-    if (progressFill) {
-      progressFill.style.transform = `scaleX(${Math.max(0.02, p).toFixed(4)})`;
-    }
-    if (altEl) {
-      const m = Math.round(3120 + p * 720);
-      altEl.textContent = `${m.toLocaleString('en-US')} m`;
-    }
-  }
-
-  if (!REDUCED && window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.create({
-      trigger: pin,
-      start: 'top top',
-      end: () =>
-        '+=' +
-        Math.round(
-          gsap.utils.clamp(
-            window.innerHeight * 1.15,
-            window.innerHeight * 2.4,
-            window.innerWidth * (MOBILE ? 2.2 : 1.55)
-          )
-        ),
-      pin: true,
-      scrub: true, // Single damping layer with Lenis — avoids double-damp lag
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      onToggle: (self) => window.wpSetPinned?.('pano', self.isActive),
-      onUpdate: (self) => {
-        const p = Math.max(0, Math.min(1, self.progress));
-        if (glScene) {
-          glScene.progress = p;
-        } else if (fallbackImg) {
-          fallbackImg.style.objectPosition = `${(p * 100).toFixed(2)}% 50%`;
-        }
-        updateHUD(p);
-      },
-    });
-  } else {
-    updateHUD(0);
-  }
+  measure();
+  if (REDUCED) { apply(0); return; }
+  const prog = { p: 0 };
+  gsap.to(prog, {
+    p: 1, ease: 'none',
+    onUpdate: () => apply(prog.p),
+    scrollTrigger: {
+      trigger: pin, pin: true, start: 'top top',
+      end: () => { const [a, b, c] = lens(); return `+=${a + b + c}`; },
+      scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1,
+      onRefreshInit: measure,
+      onRefresh: () => apply(prog.p),
+      onToggle: (st) => window.wpSetPinned?.('qilian', st.isActive),
+    },
+  });
+  apply(0);
+  img.addEventListener('click', () => document.getElementById('panoInspectBtn')?.click());
 })();

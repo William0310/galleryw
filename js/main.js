@@ -45,7 +45,7 @@
             if (!tok) return;
             if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
             // CJK: every char becomes its own word
-            const chunks = perChar === 'cjk' ? [...tok] : [tok];
+            const chunks = perChar === 'cjk' && /[\u3000-\u9fff\uff00-\uffef]/.test(tok) ? [...tok] : [tok];
             chunks.forEach((chunk) => {
               const w = document.createElement('span');
               w.className = 'word';
@@ -317,6 +317,14 @@
         yPercent: 0, duration: 1.1, ease: 'expo.out',
         stagger: { each: 0.018, from: 'start' },
         scrollTrigger: { trigger: el, start: 'top 84%', once: true },
+      });
+    } else if (kind === 'lyric') {
+      // Like word-by-word lyrics: every word waits in grey and lights up as the scroll reaches it.
+      const targets = splitWords(el, 'cjk');
+      gsap.set(targets, { opacity: 0.16 });
+      gsap.to(targets, {
+        opacity: 1, ease: 'none', stagger: 0.1,
+        scrollTrigger: { trigger: el, start: 'top 82%', end: () => (el.offsetHeight > innerHeight * 0.3 ? 'bottom 40%' : 'bottom 55%'), scrub: 0.4, invalidateOnRefresh: true },
       });
     } else if (kind === 'words') {
       const targets = splitWords(el, false);

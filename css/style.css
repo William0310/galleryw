@@ -178,43 +178,36 @@ body.is-pinned .page-ambient { animation-play-state: paused; }
 .progress-bar { height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
 /* ==================== HEADER ==================== */
-.site-head-blur {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 119;
-  height: clamp(4.5rem, 9vw, 6.5rem);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
-  pointer-events: none;
-  transition: opacity .25s ease;
+/* No blur under the top bar any more: just a hairline at its foot. The bar is
+   drawn in difference mode, so the line reads on light and dark pages alike. */
+.site-head-blur { display: none; }
+.site-head::after {
+  content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 1px;
+  background: rgba(255, 255, 255, .22); pointer-events: none; transition: opacity .25s ease;
 }
-body.is-pinned .site-head-blur {
-  opacity: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
+body.is-pinned .site-head::after { opacity: 0; }
 .site-head {
   position: fixed; top: 0; left: 0; right: 0; z-index: 120;
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: clamp(1rem, 2.5vw, 1.8rem) var(--pad);
   mix-blend-mode: difference; color: #fff;
   pointer-events: none;
 }
 .site-head > * { pointer-events: auto; }
-.brand { display: flex; gap: .7rem; align-items: center; }
-.brand-cn { font-family: var(--cjk-serif); font-size: 1.5rem; letter-spacing: .25em; }
+.brand { display: flex; gap: .65rem; align-items: center; }
+.brand-cn { font-family: var(--cjk-serif); font-size: clamp(.95rem, 1.15vw, 1.12rem); letter-spacing: .22em; line-height: 1; }
 .brand-en { font-size: .55rem; letter-spacing: .28em; text-transform: uppercase; line-height: 1.7; opacity: .75; }
 .head-chapter {
   display: inline-flex; align-items: baseline; gap: .7rem;
   font-size: .58rem; letter-spacing: .24em; text-transform: uppercase;
   opacity: 0; transform: translateY(-4px); pointer-events: none;
   transition: opacity .35s ease, transform .35s ease;
-  padding-top: .35rem;
 }
 body.has-chapter .head-chapter { opacity: .82; transform: translateY(0); pointer-events: auto; }
 body.menu-open .head-chapter { opacity: 0; pointer-events: none; }
 .head-chapter-num { opacity: .6; }
 .head-chapter-name { letter-spacing: .18em; }
-.head-actions { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.5rem); padding-top: .2rem; }
+.head-actions { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.5rem); }
 .sound-btn {
   display: inline-flex; align-items: center; gap: .45rem;
   font-size: .56rem; letter-spacing: .22em; text-transform: uppercase;
@@ -569,37 +562,40 @@ body.theme-dark .chapter-ruler a.is-active i { background: #41c9e2; }
 }
 
 /* ==================== PANORAMA PIN (WebGL UV Pan) ==================== */
-.pano-pin { position: relative; height: var(--vh100); overflow: hidden; margin-bottom: clamp(4rem, 11vh, 8rem); background: #0e0e10; }
-.pano-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.pano-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
-.pano-pin.is-gl .pano-fallback { opacity: 0; pointer-events: none; }
-.pano-hud {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: 1.4rem; z-index: 2;
-  display: flex; flex-direction: column; gap: .75rem;
+/* Qilian panorama: small on the page → full height in a dimmed room → travels → settles back. */
+.pano-pin { position: relative; height: var(--vh100); overflow: hidden; margin-bottom: clamp(4rem, 11vh, 8rem); }
+.pano-veil { position: absolute; inset: 0; background: #0b0a09; opacity: 0; pointer-events: none; }
+.pano-stage { position: absolute; left: 0; right: 0; top: 4.2rem; bottom: 64px; overflow: hidden; }
+.pano-img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; cursor: zoom-in; }
+.pano-meta {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 64px; padding: 0 var(--pad);
+  display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 1.4rem;
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted, #8a8478); transition: color .5s;
 }
-.pano-caption {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  color: #fff; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(0,0,0,.6);
-}
-.pano-caption strong { font-weight: 500; opacity: .9; letter-spacing: .16em; }
-.pano-actions { display: flex; align-items: center; gap: 1rem; }
-.pano-hint { opacity: .78; }
+.pano-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+.pano-cap b { font-family: var(--cjk-serif); font-weight: 400; font-size: .9rem; letter-spacing: .2em; color: var(--ink, #1d1a16); text-transform: none; transition: color .5s; }
+.pano-cap i { font-family: var(--serif); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+.pano-cap strong { font-weight: 500; letter-spacing: .16em; }
+.pano-map { position: relative; width: 148px; height: 28px; overflow: hidden; border: 1px solid currentColor; opacity: .9; }
+.pano-map img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+.pano-map i { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border: 1.5px solid var(--ink, #1d1a16); background: rgba(255,255,255,.12); transition: border-color .5s; }
 .pano-inspect {
-  padding: .42rem .9rem; border-radius: 99px;
-  border: 1px solid rgba(255,255,255,.38); background: rgba(10,10,12,.38);
-  color: #fff; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase;
-  transition: background .25s ease, color .25s ease, border-color .25s ease;
+  padding: .42rem .9rem; border-radius: 99px; border: 1px solid currentColor;
+  color: inherit; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase;
+  transition: background .25s ease, color .25s ease;
 }
-.pano-inspect:hover { background: #fff; color: #09090b; border-color: #fff; }
-.pano-progress {
-  width: 100%; height: 1px; background: rgba(255,255,255,.22); overflow: hidden;
+.pano-inspect:hover { background: var(--ink, #1d1a16); color: #fff; }
+.pano-pin.is-deep .pano-meta { color: rgba(236,231,219,.7); }
+.pano-pin.is-deep .pano-cap b { color: #ece8e1; }
+.pano-pin.is-deep .pano-map i { border-color: #ece8e1; }
+.pano-pin.is-deep .pano-inspect:hover { background: #ece8e1; color: #0b0a09; }
+@media (max-width: 700px) {
+  .pano-meta { grid-template-columns: 1fr auto; height: 56px; }
+  .pano-stage { bottom: 56px; }
+  .pano-ratio, .pano-inspect, .pano-cap strong { display: none; }
+  .pano-map { width: 104px; }
 }
-.pano-progress-fill {
-  width: 100%; height: 100%; background: #fff;
-  transform: scaleX(0.02); transform-origin: left center;
-}
-@media (max-width: 640px) { .pano-hint { display: none; } }
+
 
 /* ==================== ZOOM PIN (Lijiang) ==================== */
 .zoom-pin { position: relative; height: var(--vh100); overflow: hidden; display: grid; place-items: center; }
@@ -664,6 +660,37 @@ body.album-misc     { --bg: #F3EFE7; --accent: #C2451E; }
 /* the still stands in until (or unless) the GL scene takes over */
 .xj-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .xj-pin.is-gl .xj-fallback { opacity: 0; }
+/* Light shafts over the still, used when WebGL can't take the scene (e.g. opened
+   as a local file). Fanned rays from the sun, breathing slowly, screened onto the photo. */
+.xj-rays {
+  /* --pan: where the sun sits in the photo (moves with the pan); --px/--py: pointer nudge */
+  --pan: 50; --px: 0; --py: 0;
+  --sun-x: calc((var(--pan) + var(--px)) * 1%); --sun-y: calc((38 + var(--py)) * 1%);
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; overflow: hidden;
+}
+.xj-rays::before, .xj-rays::after { content: ''; position: absolute; inset: 0; }
+.xj-rays::before {
+  /* two fans with different spacing, so the shafts come out uneven like real light through cloud */
+  background:
+    repeating-conic-gradient(from 90deg at var(--sun-x) var(--sun-y),
+      rgba(255, 228, 180, 0) 0deg, rgba(255, 228, 180, .14) 1.6deg, rgba(255, 228, 180, 0) 3.4deg, rgba(255, 228, 180, 0) 7.3deg),
+    repeating-conic-gradient(from 93deg at var(--sun-x) var(--sun-y),
+      rgba(255, 236, 200, 0) 0deg, rgba(255, 236, 200, .1) 3deg, rgba(255, 236, 200, 0) 6.5deg, rgba(255, 236, 200, 0) 11.9deg);
+  /* only between the cloud and the ridge, fading out sideways from the sun */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 32%, #000 42%, rgba(0,0,0,.45) 52%, transparent 60%), radial-gradient(ellipse 45% 60% at var(--sun-x) var(--sun-y), #000 20%, transparent 80%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 32%, #000 42%, rgba(0,0,0,.45) 52%, transparent 60%), radial-gradient(ellipse 45% 60% at var(--sun-x) var(--sun-y), #000 20%, transparent 80%);
+  mask-composite: intersect;
+  animation: xjRays 7s ease-in-out infinite alternate;
+}
+.xj-rays::after {
+  background: radial-gradient(circle at var(--sun-x) var(--sun-y), rgba(255, 220, 160, .4), rgba(255, 200, 130, .1) 16%, transparent 34%);
+  animation: xjGlow 6s ease-in-out infinite alternate;
+}
+@keyframes xjRays { from { opacity: .6; } to { opacity: 1; } }
+@keyframes xjGlow { from { opacity: .7; } to { opacity: 1; } }
+.xj-pin.is-gl .xj-rays { display: none; }
+@media (prefers-reduced-motion: reduce) { .xj-rays::before, .xj-rays::after { animation: none; } }
 .xj-pin-text {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
