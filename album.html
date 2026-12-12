@@ -1,26 +1,76 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Wphotographs</title>
-  <meta name="description" content="A photography album from Wphotographs.">
-  <meta name="theme-color" content="#0e0e0d">
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/base.css?v=20261207-1556">
-  <link rel="stylesheet" href="css/album.css?v=20261207-1556">
-  <script>try{var d=JSON.parse(sessionStorage.getItem('wp-curtain')||'null');if(d&&!d.silent)document.documentElement.classList.add('is-entering');}catch(e){}</script>
-  <script type="importmap">{"imports":{"three":"./vendor/three.min.js?v=20261207-1556","./js/about.js":"./js/about.js?v=20261207-1556","./js/album/motion.js":"./js/album/motion.js?v=20261207-1556","./js/album/render.js":"./js/album/render.js?v=20261207-1556","./js/album.js":"./js/album.js?v=20261207-1556","./js/core/env.js":"./js/core/env.js?v=20261207-1556","./js/core/img.js":"./js/core/img.js?v=20261207-1556","./js/core/lightbox.js":"./js/core/lightbox.js?v=20261207-1556","./js/core/nav.js":"./js/core/nav.js?v=20261207-1556","./js/core/page.js":"./js/core/page.js?v=20261207-1556","./js/core/scroll.js":"./js/core/scroll.js?v=20261207-1556","./js/core/split.js":"./js/core/split.js?v=20261207-1556","./js/core/transition.js":"./js/core/transition.js?v=20261207-1556","./js/data/albums.js":"./js/data/albums.js?v=20261207-1556","./js/data/content.js":"./js/data/content.js?v=20261207-1556","./js/data/meta.js":"./js/data/meta.js?v=20261207-1556","./js/data/news.js":"./js/data/news.js?v=20261207-1556","./js/gl/album-hero.js":"./js/gl/album-hero.js?v=20261207-1556","./js/gl/common.js":"./js/gl/common.js?v=20261207-1556","./js/gl/flowmap.js":"./js/gl/flowmap.js?v=20261207-1556","./js/gl/world.js":"./js/gl/world.js?v=20261207-1556","./js/home.js":"./js/home.js?v=20261207-1556","./js/news.js":"./js/news.js?v=20261207-1556","./js/warm/album-top.js":"./js/warm/album-top.js?v=20261207-1556","./js/warm/gl.js":"./js/warm/gl.js?v=20261207-1556","./js/warm/main.js":"./js/warm/main.js?v=20261207-1556"}}</script>
-  <script src="vendor/gsap.min.js?v=20261207-1556" defer></script>
-  <script src="vendor/ScrollTrigger.min.js?v=20261207-1556" defer></script>
-  <script src="vendor/lenis.min.js?v=20261207-1556" defer></script>
-  <script type="module" src="js/album.js?v=20261207-1556"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WPHOTO — Album</title>
+<meta name="description" content="A photographic album from 行记 — A Travelogue in Light.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/album.css?v=1">
 </head>
-<body class="album">
-  <script>(function(){var a=new URLSearchParams(location.search).get('a');var ok=['qinghai','lijiang','xinjiang','japan','beijing','datong','misc'];document.body.classList.add('t-'+(ok.indexOf(a)>-1?a:'qinghai'));})();</script>
-  <main class="page"></main>
-  <noscript><p style="padding:2rem">This gallery needs JavaScript to lay out its photographs.</p></noscript>
+<body data-theme="light" class="album-body">
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page-transition is-covering" id="pageTransition" aria-hidden="true"></div>
+
+<!-- ======================= CURSOR ======================= -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"><span class="cursor-label"></span></div>
+</div>
+
+<!-- ======================= PROGRESS ======================= -->
+<div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ======================= HEADER ======================= -->
+<div class="site-head-blur" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="index.html">
+    <span class="brand-cn" lang="zh">WPHOTO</span>
+    <span class="brand-en">a travelogue<br>by William</span>
+  </a>
+  <div class="head-actions">
+    <button class="sound-btn" type="button" data-sound-toggle aria-label="Toggle tactile sound" aria-pressed="true">
+      <span class="sound-dot" aria-hidden="true"></span>
+      <span class="sound-label">sound</span>
+    </button>
+    <a class="menu-direct" href="index.html">← all albums</a>
+  </div>
+</header>
+
+<main class="album-page" id="albumMain"></main>
+
+<footer class="album-foot">
+  <span class="album-foot-note" lang="zh">卷终 — end of album</span>
+  <a class="album-home" href="index.html">↑ back to the journey</a>
+</footer>
+
+<!-- ======================= LIGHTBOX ======================= -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-veil" id="lightboxVeil"></div>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" decoding="async">
+  <div class="lightbox-loupe" id="lightboxLoupe" aria-hidden="true"></div>
+  <div class="lightbox-bar">
+    <span class="lightbox-count" id="lightboxCount">01 / 01</span>
+    <figcaption class="lightbox-cap" id="lightboxCap"></figcaption>
+    <button class="lightbox-tool" id="lightboxLoupeBtn" type="button" aria-label="Toggle 1:1 loupe">1:1 loupe</button>
+  </div>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photograph">‹</button>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photograph">›</button>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">✕</button>
+</div>
+
+<script src="libs/gsap.min.js?v=2"></script>
+<script src="libs/ScrollTrigger.min.js?v=2"></script>
+<script src="libs/lenis.min.js?v=2"></script>
+<script src="js/photo-meta.js?v=1"></script>
+<script src="js/sound.js?v=8"></script>
+<script src="js/lightbox.js?v=1"></script>
+<script src="js/album-hero.js?v=1"></script>
+<script src="js/albums.js?v=7"></script>
+<script src="js/album.js?v=7"></script>
+<script src="js/transition.js?v=3"></script>
 </body>
 </html>
