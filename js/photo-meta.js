@@ -1,5 +1,13 @@
 // Auto-generated image dimensions [width, height] for zero-CLS album layout
 window.PHOTO_META = {
+  "xinjiangnew.webp": [
+    1600,
+    2400
+  ],
+  "xinjiangnew2.webp": [
+    2500,
+    1667
+  ],
   "IMG_0353.webp": [
     3200,
     2400

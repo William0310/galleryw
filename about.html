@@ -8,6 +8,19 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="css/style.css?v=41">
 <link rel="stylesheet" href="css/about.css?v=2">
+<style>
+/* The Hasselblad gets its own light: molten orange-to-gold with a slow sheen passing through. */
+.detail-card .cam-hero {
+  /* reads as part of the sentence, not as the card's label */
+  display: inline; font: inherit; font-weight: 600; text-transform: none; letter-spacing: .01em; white-space: nowrap; margin: 0; opacity: 1;
+  background: linear-gradient(100deg, #d9581a 0%, #f0902a 20%, #e9b73f 38%, #ffe6a3 50%, #e9b73f 62%, #f0902a 80%, #d9581a 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: camSheen 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(234, 122, 30, .28));
+}
+@keyframes camSheen { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .cam-hero { animation: none; background-position: 50% 0; } }
+</style>
 </head>
 <body data-theme="light" class="album-body about-body-page">
 
@@ -53,7 +66,7 @@
         </article>
         <article class="detail-card">
           <span>Cameras</span>
-          <p>Nikon Z9, Canon R5, Sony A7M IV, DJI Mini 3 Pro, iPhones</p>
+          <p><span class="cam-hero">Hasselblad X2D II</span>, Nikon Z9, Canon R5, Sony A7M IV, DJI Mini 3 Pro</p>
         </article>
         <article class="detail-card">
           <span>Site</span>
