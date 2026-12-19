@@ -127,15 +127,31 @@
 
     /* hero */
     const dark = { bg: '#111318', fg: '#ebe6dc', accent: '#ebe6dc' };
-    const heroH = vh * 1.05;
-    paper(0, heroH, dark, 'strip--dark');
-    flatBlock(`
-      <div class="hero-in" style="--extrude:${extrude('#59606e', 12)}">
-        <p class="hero-k">Wphotographs · an experiment in depth</p>
-        <h1 class="hero-t" lang="zh">景深</h1>
-        <p class="hero-e">Seven albums, one road.</p>
-        <p class="hero-p"><span lang="zh">往下滚动，整页会向后弯折，变成一条伸向远方的路；照片会一张张从纸上浮起来。</span>Scroll, and the page bends back into a road. The photographs lift off the paper as you pass.</p>
-      </div>`, vh * 0.18, vh * 0.7, dark, `padding:0 ${g}px`);
+    // the opening sheet borrows the homepage hero: cream paper, a spaced title, one matted plate
+    const home = { bg: '#f3efe7', fg: '#1d1a16', accent: '#c2451e' };
+    const heroH = vh * 1.02;
+    paper(0, heroH, home, 'strip--home');
+    flatBlock(`<div class="h-top">
+        <p class="h-kicker">a photographic record · 2023 — 2026</p>
+        <h1 class="h-cn">WPHOTOGRAPHS</h1>
+        <p class="h-en">A Travelogue by William</p>
+      </div>`, vh * (mobile ? 0.11 : 0.09), vh * 0.17, home);
+    const fTop = vh * (mobile ? 0.3 : 0.29), fBot = vh * (mobile ? 0.86 : 0.875);
+    const fSide = mobile ? W * 0.06 : W * 0.09;
+    const fw = W - 2 * fSide, fh = fBot - fTop;
+    // corner ticks printed on the paper, the plate itself lifts away from them
+    flatBlock(`<div class="h-matte" style="left:${fSide}px;width:${fw}px;height:${fh}px"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>`, fTop, fh, home);
+    {
+      const node = el('div', 'it it--lift it--plate');
+      themeVars(node, home);
+      const shade = el('div', 'shade'), card = el('div', 'card');
+      const img = photo('liuli.webp'); img.alt = 'Autumn maple foliage reflected in the dark lacquer table of Rurikoin, Kyoto';
+      card.append(img, el('div', 'h-cap', '<span>Plate 00 · Opening Frame</span><span>35.06°N 135.80°E — Rurikoin, Kyoto</span>'));
+      node.append(shade, card);
+      add(node, fSide, fTop, fw, fh, 'lift', { card, shade, img, lift: W * 0.09, yaw: 0 });
+    }
+    flatBlock(`<div class="h-foot"><span>35.06°N 135.80°E — Rurikoin, Kyoto</span><span class="h-cue"><i></i>scroll</span><span lang="zh">京都 · 琉璃光院</span></div>`,
+      vh * 0.92, vh * 0.06, home, `padding:0 ${fSide}px`);
     bands.push({ y: 0, h: heroH, key: null });
     y = heroH;
 
@@ -290,7 +306,7 @@
 
   function hideLeader() { leaderPath.style.opacity = 0; leaderDot.style.opacity = 0; }
   function drawLeader() {
-    if (!active || innerWidth < 900) return hideLeader();
+    if (!active || innerWidth < 1200) return hideLeader();
     const link = idx.querySelector('a.is-on'); if (!link) return hideLeader();
     const r0 = link.getBoundingClientRect();
     const r1 = active.title.card.querySelector('.t-big').getBoundingClientRect();
@@ -311,7 +327,7 @@
   const mesh = [];
   for (let i = 0; i <= N; i++) { mesh[i] = []; for (let j = 0; j <= N; j++) { const x = i / N * 2 - 1, z = j / N * 2 - 1; mesh[i][j] = [x, hgt(x, z), z]; } }
   function drawTerrain(now) {
-    if (innerWidth < 900) return;
+    if (innerWidth < 1200) return;
     const dpr = Math.min(2, devicePixelRatio || 1), w = 280, h = 220;
     if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
