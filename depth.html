@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>景深 · Depth — Wphotographs</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Seven albums laid on one road that tilts back into depth as you scroll.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="css/depth.css?v=2">
+</head>
+<body>
+
+<!-- Fixed HUD (flat, above the 3D stage) -->
+<header class="d-head">
+  <a class="d-home" href="index.html">← 行记 <span>Wphotographs</span></a>
+  <span class="d-title">景深 <em>Depth</em></span>
+  <span class="d-hint" id="dHint">scroll</span>
+</header>
+
+<nav class="d-index" id="dIndex" aria-label="Albums"></nav>
+<svg class="d-leader" id="dLeader" aria-hidden="true"><path id="dLeaderPath"/><circle id="dLeaderDot" r="3"/></svg>
+
+<div class="d-readout" aria-hidden="true">
+  <span id="dCoord">—</span>
+  <b id="dDepth">0000</b>
+</div>
+
+<canvas class="d-terrain" id="dTerrain" aria-hidden="true"></canvas>
+<p class="d-terrain-cap" aria-hidden="true">等高 · contour wire<br><span id="dTerrainAlt">3,120 m</span></p>
+
+<!-- The 3D stage: one long plane, tilted back as you scroll -->
+<main class="d-stage" id="dStage">
+  <div class="d-world" id="dWorld">
+    
+  </div>
+  <div class="d-fog"></div>
+</main>
+
+<div class="d-spacer" id="dSpacer"></div>
+
+<div class="d-lb" id="dLb" hidden>
+  <img id="dLbImg" alt="">
+  <p id="dLbCap"></p>
+</div>
+
+<script src="js/albums.js?v=10"></script>
+<script src="js/photo-meta.js?v=2"></script>
+<script src="js/depth.js?v=3"></script>
+</body>
+</html>

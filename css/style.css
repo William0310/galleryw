@@ -345,6 +345,15 @@ body.theme-dark .chapter-ruler a.is-active i { background: #41c9e2; }
   font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: #8d8678;
 }
 
+/* a quiet way into the experimental depth page */
+.menu-alt { color: inherit; opacity: .55; text-decoration: none; border-bottom: 1px solid transparent; transition: opacity .3s, border-color .3s; }
+.menu-alt:hover, .menu-alt:focus-visible { opacity: 1; border-bottom-color: currentColor; }
+.menu-alt { white-space: nowrap; }
+@media (max-width: 700px) {
+  .menu-foot { flex-wrap: wrap; row-gap: .9rem; }
+  .menu-alt { order: 3; flex-basis: 100%; }
+}
+
 /* ==================== HERO ==================== */
 .hero { position: relative; height: 215vh; background: transparent; }
 .hero-stage {
